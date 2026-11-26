@@ -4,101 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Смета аренды спецтехники — «СпецТехАренда»</title>
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
-<body>
-    <header>
-        <h1>СпецТехАренда — Каталог строительной спецтехники</h1>
-        <p>Аренда тяжелой землеройной, грузоподъемной и дорожной техники для строительных объектов</p>
-        <nav aria-label="Основная навигация">
-            <ul>
-                <li><a href="index.html">Главная</a></li>
-                <li><a href="catalog.html">Каталог техники</a></li>
-                <li><a href="detail.html">Детальный обзор (Komatsu PC200-8)</a></li>
-                <li><a href="collection.html">Смета аренды</a></li>
-                <li><a href="checkout.html">Оформить заказ</a></li>
-            </ul>
-        </nav>
-        <hr>
+<body class="page">
+    <header class="header page__header">
+        <div class="header__container">
+            <h1 class="header__title">СпецТехАренда — Каталог строительной спецтехники</h1>
+            <p class="header__subtitle">Аренда тяжелой землеройной, грузоподъемной и дорожной техники для строительных объектов</p>
+            <nav class="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+                    <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог техники</a></li>
+                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор (Komatsu PC200-8)</a></li>
+                    <li class="nav__item"><a class="nav__link nav__link_active" href="collection.html">Смета аренды</a></li>
+                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформить заказ</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main>
-        <section>
-            <h2>Смета аренды заказанной спецтехники</h2>
-            <p>Предварительный расчет стоимости аренды выбранных единиц техники на строительный объект с учетом налога на добавленную стоимость (НДС 20%).</p>
+    <main class="page__main">
+        <section class="section page__section">
+            <h2 class="section__title">Смета аренды заказанной спецтехники</h2>
+            <p class="section__subtitle">Предварительный расчет стоимости аренды выбранных единиц техники на строительный объект с учетом налога на добавленную стоимость (НДС 20%).</p>
 
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th rowspan="2">Категория работ</th>
-                        <th rowspan="2">Вид техники</th>
-                        <th colspan="2">Объем заказа</th>
-                        <th colspan="2">Расчет стоимости (руб.)</th>
+            <table class="data-table">
+                <thead class="data-table__head">
+                    <tr class="data-table__row">
+                        <th class="data-table__header-cell" rowspan="2">Категория работ</th>
+                        <th class="data-table__header-cell" rowspan="2">Вид техники</th>
+                        <th class="data-table__header-cell" colspan="2">Объем заказа</th>
+                        <th class="data-table__header-cell" colspan="2">Расчет стоимости (руб.)</th>
                     </tr>
-                    <tr>
-                        <th>Количество единиц</th>
-                        <th>Количество смен</th>
-                        <th>Стоимость смены</th>
-                        <th>Итого</th>
+                    <tr class="data-table__row">
+                        <th class="data-table__header-cell">Количество единиц</th>
+                        <th class="data-table__header-cell">Количество смен</th>
+                        <th class="data-table__header-cell">Стоимость смены</th>
+                        <th class="data-table__header-cell">Итого</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td rowspan="2">Земляные работы</td>
-                        <td>Гусеничный экскаватор Komatsu PC200-8</td>
-                        <td>2</td>
-                        <td>5</td>
-                        <td>18 000</td>
-                        <td>180 000</td>
+                    <tr class="data-table__row">
+                        <td class="data-table__cell data-table__cell_group" rowspan="2">Земляные работы</td>
+                        <td class="data-table__cell">Гусеничный экскаватор Komatsu PC200-8</td>
+                        <td class="data-table__cell data-table__cell_numeric">2</td>
+                        <td class="data-table__cell data-table__cell_numeric">5</td>
+                        <td class="data-table__cell data-table__cell_numeric">18 000</td>
+                        <td class="data-table__cell data-table__cell_numeric">180 000</td>
                     </tr>
-                    <tr>
-                        <td>Бульдозер гусеничный ЧТЗ Б10М</td>
-                        <td>1</td>
-                        <td>4</td>
-                        <td>19 000</td>
-                        <td>76 000</td>
+                    <tr class="data-table__row">
+                        <td class="data-table__cell">Бульдозер гусеничный ЧТЗ Б10М</td>
+                        <td class="data-table__cell data-table__cell_numeric">1</td>
+                        <td class="data-table__cell data-table__cell_numeric">4</td>
+                        <td class="data-table__cell data-table__cell_numeric">19 000</td>
+                        <td class="data-table__cell data-table__cell_numeric">76 000</td>
                     </tr>
-                    <tr>
-                        <td>Монтажные работы</td>
-                        <td>Автокран Ивановец КС-45717К-1 (25 т)</td>
-                        <td>1</td>
-                        <td>3</td>
-                        <td>16 500</td>
-                        <td>49 500</td>
+                    <tr class="data-table__row">
+                        <td class="data-table__cell data-table__cell_group">Монтажные работы</td>
+                        <td class="data-table__cell">Автокран Ивановец КС-45717К-1 (25 т)</td>
+                        <td class="data-table__cell data-table__cell_numeric">1</td>
+                        <td class="data-table__cell data-table__cell_numeric">3</td>
+                        <td class="data-table__cell data-table__cell_numeric">16 500</td>
+                        <td class="data-table__cell data-table__cell_numeric">49 500</td>
                     </tr>
-                    <tr>
-                        <td>Погрузочные работы</td>
-                        <td>Экскаватор-погрузчик JCB 3CX Super</td>
-                        <td>2</td>
-                        <td>2</td>
-                        <td>14 000</td>
-                        <td>56 000</td>
+                    <tr class="data-table__row">
+                        <td class="data-table__cell data-table__cell_group">Погрузочные работы</td>
+                        <td class="data-table__cell">Экскаватор-погрузчик JCB 3CX Super</td>
+                        <td class="data-table__cell data-table__cell_numeric">2</td>
+                        <td class="data-table__cell data-table__cell_numeric">2</td>
+                        <td class="data-table__cell data-table__cell_numeric">14 000</td>
+                        <td class="data-table__cell data-table__cell_numeric">56 000</td>
                     </tr>
                 </tbody>
-                <tfoot>
-                    <tr>
-                        <th colspan="5">Итого без учета НДС:</th>
-                        <td><strong>361 500 руб.</strong></td>
+                <tfoot class="data-table__foot">
+                    <tr class="data-table__row">
+                        <th class="data-table__foot-label" colspan="5">Итого без учета НДС:</th>
+                        <td class="data-table__foot-value">361 500 руб.</td>
                     </tr>
-                    <tr>
-                        <th colspan="5">Сумма НДС (20%):</th>
-                        <td><strong>72 300 руб.</strong></td>
+                    <tr class="data-table__row">
+                        <th class="data-table__foot-label" colspan="5">Сумма НДС (20%):</th>
+                        <td class="data-table__foot-value">72 300 руб.</td>
                     </tr>
-                    <tr>
-                        <th colspan="5">Всего к оплате с учетом НДС:</th>
-                        <td><strong>433 800 руб.</strong></td>
+                    <tr class="data-table__row">
+                        <th class="data-table__foot-label" colspan="5">Всего к оплате с учетом НДС:</th>
+                        <td class="data-table__foot-value data-table__foot-value_accent">433 800 руб.</td>
                     </tr>
                 </tfoot>
             </table>
 
-            <p><a href="catalog.html">Добавить еще технику из каталога</a> | <a href="checkout.html">Перейти к оформлению заказа</a></p>
+            <a class="button button_primary machine-card__button" href="checkout.html">Перейти к оформлению заказа</a>
+            <a class="button button_secondary machine-card__button" href="catalog.html">Добавить еще технику из каталога</a>
         </section>
     </main>
 
-    <footer>
-        <hr>
-        <p>&copy; 2026 ООО «СпецТехАренда». Все права защищены.</p>
-        <p>Контактный телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a> | Email: <a href="mailto:order@specteh-arenda.ru">order@specteh-arenda.ru</a></p>
-        <address>Адрес базы спецтехники: г. Москва, Проектируемый проезд № 4062, д. 6</address>
+    <footer class="footer page__footer">
+        <div class="footer__container">
+            <p class="footer__text">&copy; 2026 ООО «СпецТехАренда». Все права защищены.</p>
+            <p class="footer__text">Контактный телефон: <a class="footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a> | Email: <a class="footer__link" href="mailto:order@specteh-arenda.ru">order@specteh-arenda.ru</a></p>
+            <address class="footer__address">Адрес базы спецтехники: г. Москва, Проектируемый проезд № 4062, д. 6</address>
+        </div>
     </footer>
 </body>
 </html>
