@@ -629,3 +629,40 @@ body {
     top: 1rem;
   }
 }
+.button[hidden] {
+  display: none;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}
+
+.rental-shifts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.rental-shifts .button {
+  min-width: 2.4rem;
+  padding: 3px 8px;
+}
+
+.contracts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contracts > li {
+  padding: 12px 0;
+  border-bottom: 1px solid #cbd2d9;
+}
+
+#catalog-status:empty,
+#estimate-status:empty,
+#order-status:empty {
+  margin: 0;
+}

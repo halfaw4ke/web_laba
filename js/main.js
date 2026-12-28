@@ -84,24 +84,15 @@ class Machine {
             const detail = makeElement("a", "button button_primary machine-card__button", "Подробнее о модели");
             detail.setAttribute("href", `detail.html?id=${this.id}`);
             detail.setAttribute("aria-label", `Подробнее о модели: ${this.name}`);
-            const estimate = makeElement("a", "button button_secondary machine-card__button", "Перейти в смету");
-            estimate.setAttribute("href", "collection.html");
-            actions.append(detail, estimate);
+            const select = makeElement("button", "button button_secondary machine-card__button");
+            select.type = "button";
+            select.dataset.action = "select-shift";
+            actions.append(detail, select);
             card.append(actions);
         }
 
         return card;
     }
-}
-
-function renderCatalog() {
-    const catalog = document.querySelector("#catalog-container");
-    if (!catalog) {
-        return;
-    }
-
-    catalog.append(...machines.map((data) => new Machine(data).render()));
-    printMachineAnalytics(machines);
 }
 
 function printMachineAnalytics(data) {
@@ -150,5 +141,4 @@ function renderSelectedMachine() {
     detail.replaceChildren(backLink, machine.render({ heading: "h2", isDetail: true }));
 }
 
-renderCatalog();
 renderSelectedMachine();

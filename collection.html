@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="src/css/style.css">
     <script src="js/machines.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/rental.js" defer></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -29,79 +30,47 @@
     <main class="page__main" id="main-content" tabindex="-1">
         <section class="section page__section">
             <h2 class="section__title" id="estimate-title">Смета аренды заказанной спецтехники</h2>
-            <p class="section__subtitle">Предварительный расчет стоимости аренды выбранных единиц техники на строительный объект с учетом налога на добавленную стоимость (НДС 20%).</p>
+            <p class="section__subtitle">Измените количество смен для каждой машины. Стоимость аренды рассчитывается с учётом НДС 20%.</p>
+            <p id="estimate-empty">Смета пуста. Выберите технику в каталоге.</p>
 
-            <div class="table-scroll" role="region" aria-labelledby="estimate-title" tabindex="0">
+            <div class="table-scroll" id="estimate-table" role="region" aria-labelledby="estimate-title" tabindex="0" hidden>
                 <table class="data-table">
-                    <colgroup span="2"></colgroup>
-                    <colgroup span="2"></colgroup>
-                    <colgroup span="2"></colgroup>
                     <thead class="data-table__head">
-                        <tr class="data-table__row">
-                            <th class="data-table__header-cell" scope="col" rowspan="2">Категория работ</th>
-                            <th class="data-table__header-cell" scope="col" rowspan="2">Вид техники</th>
-                            <th class="data-table__header-cell" scope="colgroup" colspan="2">Объем заказа</th>
-                            <th class="data-table__header-cell" scope="colgroup" colspan="2">Расчет стоимости (руб.)</th>
-                        </tr>
-                        <tr class="data-table__row">
-                            <th class="data-table__header-cell" scope="col">Количество единиц</th>
-                            <th class="data-table__header-cell" scope="col">Количество смен</th>
-                            <th class="data-table__header-cell" scope="col">Стоимость смены</th>
-                            <th class="data-table__header-cell" scope="col">Итого</th>
+                        <tr>
+                            <th class="data-table__header-cell" scope="col">Вид техники</th>
+                            <th class="data-table__header-cell" scope="col">Цена смены, руб.</th>
+                            <th class="data-table__header-cell" scope="col">Смен</th>
+                            <th class="data-table__header-cell" scope="col">Стоимость, руб.</th>
+                            <th class="data-table__header-cell" scope="col">Действие</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="data-table__row">
-                            <td class="data-table__cell data-table__cell_group" rowspan="2">Земляные работы</td>
-                            <td class="data-table__cell">Гусеничный экскаватор Komatsu PC200-8</td>
-                            <td class="data-table__cell data-table__cell_numeric">2</td>
-                            <td class="data-table__cell data-table__cell_numeric">5</td>
-                            <td class="data-table__cell data-table__cell_numeric">18 000</td>
-                            <td class="data-table__cell data-table__cell_numeric">180 000</td>
-                        </tr>
-                        <tr class="data-table__row">
-                            <td class="data-table__cell">Бульдозер гусеничный ЧТЗ Б10М</td>
-                            <td class="data-table__cell data-table__cell_numeric">1</td>
-                            <td class="data-table__cell data-table__cell_numeric">4</td>
-                            <td class="data-table__cell data-table__cell_numeric">19 000</td>
-                            <td class="data-table__cell data-table__cell_numeric">76 000</td>
-                        </tr>
-                        <tr class="data-table__row">
-                            <td class="data-table__cell data-table__cell_group">Монтажные работы</td>
-                            <td class="data-table__cell">Автокран Ивановец КС-45717К-1 (25 т)</td>
-                            <td class="data-table__cell data-table__cell_numeric">1</td>
-                            <td class="data-table__cell data-table__cell_numeric">3</td>
-                            <td class="data-table__cell data-table__cell_numeric">16 500</td>
-                            <td class="data-table__cell data-table__cell_numeric">49 500</td>
-                        </tr>
-                        <tr class="data-table__row">
-                            <td class="data-table__cell data-table__cell_group">Погрузочные работы</td>
-                            <td class="data-table__cell">Экскаватор-погрузчик JCB 3CX Super</td>
-                            <td class="data-table__cell data-table__cell_numeric">2</td>
-                            <td class="data-table__cell data-table__cell_numeric">2</td>
-                            <td class="data-table__cell data-table__cell_numeric">14 000</td>
-                            <td class="data-table__cell data-table__cell_numeric">56 000</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="estimate-items"></tbody>
                     <tfoot class="data-table__foot">
-                        <tr class="data-table__row">
-                            <th class="data-table__foot-label" colspan="5">Итого без учета НДС:</th>
-                            <td class="data-table__foot-value">361 500 руб.</td>
+                        <tr>
+                            <th class="data-table__foot-label" scope="row" colspan="3">Итого без НДС</th>
+                            <td class="data-table__foot-value" id="estimate-subtotal" colspan="2"></td>
                         </tr>
-                        <tr class="data-table__row">
-                            <th class="data-table__foot-label" colspan="5">Сумма НДС (20%):</th>
-                            <td class="data-table__foot-value">72 300 руб.</td>
+                        <tr>
+                            <th class="data-table__foot-label" scope="row" colspan="3">НДС 20%</th>
+                            <td class="data-table__foot-value" id="estimate-vat" colspan="2"></td>
                         </tr>
-                        <tr class="data-table__row">
-                            <th class="data-table__foot-label" colspan="5">Всего к оплате с учетом НДС:</th>
-                            <td class="data-table__foot-value data-table__foot-value_accent">433 800 руб.</td>
+                        <tr>
+                            <th class="data-table__foot-label" scope="row" colspan="3">Всего с НДС</th>
+                            <td class="data-table__foot-value data-table__foot-value_accent" id="estimate-total" colspan="2"></td>
                         </tr>
                     </tfoot>
                 </table>
             </div>
 
-            <a class="button button_primary machine-card__button" href="checkout.html">Перейти к оформлению заказа</a>
-            <a class="button button_secondary machine-card__button" href="catalog.html">Добавить еще технику из каталога</a>
+            <p id="estimate-status" role="status"></p>
+            <a class="button button_primary machine-card__button" id="estimate-checkout" href="checkout.html" hidden>Перейти к оформлению заказа</a>
+            <a class="button button_secondary machine-card__button" id="estimate-catalog" href="catalog.html">Выбрать технику в каталоге</a>
+        </section>
+
+        <section class="section page__section" aria-labelledby="contracts-title">
+            <h2 class="section__title" id="contracts-title">Акты заказа</h2>
+            <p id="contracts-empty">Сохранённых актов пока нет.</p>
+            <ul class="contracts" id="contracts-list"></ul>
         </section>
     </main>
 

@@ -1,7 +1,7 @@
 {
-  "name": "web-programming-lab4",
+  "name": "web-programming-lab5",
   "version": "1.0.0",
-  "description": "Лабораторная работа № 4",
+  "description": "Лабораторная работа № 5",
   "scripts": {
     "build:css": "sass --no-source-map src/scss/style.scss src/css/style.css",
     "watch:css": "sass --no-source-map --watch src/scss/style.scss:src/css/style.css"
