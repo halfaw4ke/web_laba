@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Оформление заказа спецтехники — «СпецТехАренда»</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="js/machines.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/rental.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -32,12 +29,18 @@
             <h2 class="section__title">Форма заказа строительной спецтехники</h2>
             <p class="section__subtitle">Заполните реквизиты организации и параметры подачи техники на объект. Все поля обязательны для заполнения.</p>
 
+            <p class="request-status" id="checkout-request" role="status" hidden></p>
             <p id="order-estimate"></p>
-            <p><a href="collection.html">Вернуться к смете и актам заказа</a></p>
+            <p><a href="collection.html">Вернуться к смете и заявкам</a></p>
 
             <form class="order-form" id="order-form">
                 <fieldset class="order-form__fieldset">
                     <legend class="order-form__legend">Реквизиты организации-заказчика</legend>
+
+                    <div class="order-form__group">
+                        <label class="order-form__label" for="org-name">Наименование организации:</label>
+                        <input class="order-form__input" type="text" id="org-name" name="org_name" maxlength="150" required>
+                    </div>
 
                     <div class="order-form__group">
                         <label class="order-form__label" for="org-inn">ИНН организации (10 или 12 цифр):</label>
@@ -101,10 +104,10 @@
                 </fieldset>
 
                 <div class="order-form__actions">
-                    <button class="button button_primary order-form__button" type="submit">Сохранить акт заказа</button>
+                    <button class="button button_primary order-form__button" type="submit" disabled>Отправить заявку</button>
                     <button class="button button_secondary order-form__button" type="reset">Очистить форму</button>
                 </div>
-                <p id="order-status" role="status"></p>
+                <p class="request-status" id="order-status" role="status" hidden></p>
             </form>
         </section>
     </main>

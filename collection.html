@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Смета аренды спецтехники — «СпецТехАренда»</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="js/machines.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/rental.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -31,7 +28,8 @@
         <section class="section page__section">
             <h2 class="section__title" id="estimate-title">Смета аренды заказанной спецтехники</h2>
             <p class="section__subtitle">Измените количество смен для каждой машины. Стоимость аренды рассчитывается с учётом НДС 20%.</p>
-            <p id="estimate-empty">Смета пуста. Выберите технику в каталоге.</p>
+            <p class="request-status" id="estimate-request" role="status" hidden></p>
+            <p id="estimate-empty" hidden>Смета пуста. Выберите технику в каталоге.</p>
 
             <div class="table-scroll" id="estimate-table" role="region" aria-labelledby="estimate-title" tabindex="0" hidden>
                 <table class="data-table">
@@ -68,8 +66,9 @@
         </section>
 
         <section class="section page__section" aria-labelledby="contracts-title">
-            <h2 class="section__title" id="contracts-title">Акты заказа</h2>
-            <p id="contracts-empty">Сохранённых актов пока нет.</p>
+            <h2 class="section__title" id="contracts-title">Заявки на аренду</h2>
+            <p class="request-status" id="orders-request" role="status" hidden></p>
+            <p id="contracts-empty" hidden>Сохранённых заявок пока нет.</p>
             <ul class="contracts" id="contracts-list"></ul>
         </section>
     </main>

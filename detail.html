@@ -3,10 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Гусеничный экскаватор Komatsu PC200-8 — Детальное описание</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="js/machines.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <title>Детальный обзор — «СпецТехАренда»</title>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -29,83 +27,11 @@
     <main class="page__main" id="main-content" tabindex="-1">
         <article class="section detail-view page__section">
             <a class="detail-view__back-link" href="catalog.html">&larr; Вернуться в каталог спецтехники</a>
-            <h2 class="section__title">Гусеничный экскаватор Komatsu PC200-8</h2>
-
-            <div class="detail-view__layout">
-                <div class="detail-view__content">
-                    <section class="detail-view__block">
-                        <h3 class="detail-view__subtitle">Внешний вид и рабочая зона</h3>
-                        <div class="machine-card__media">
-                            <img class="machine-card__image" src="img/excavator.jpg" alt="Общий вид гусеничного экскаватора Komatsu PC200-8" width="560" height="320">
-                            <div class="machine-card__dimensions-badge">Габариты: 9425 × 2800 × 3040 мм</div>
-                        </div>
-                        <div class="machine-card__media">
-                            <img class="machine-card__image" src="img/scheme.jpg" alt="Габаритная схема и рабочая зона копания экскаватора Komatsu PC200-8" width="560" height="320">
-                            <div class="machine-card__dimensions-badge">Глубина копания: 6620 мм | Радиус: 9875 мм</div>
-                        </div>
-                    </section>
-
-                    <section class="detail-view__block">
-                        <h3 class="detail-view__subtitle">Описание модели</h3>
-                        <p class="detail-view__text"><strong>Komatsu PC200-8</strong> — это надежный гусеничный экскаватор среднего класса, оснащенный экономичным дизельным двигателем стандарта Tier 3 с системой непосредственного впрыска топлива. Усиленная ходовая часть и гидравлическая система с закрытым центром обеспечивают высокую производительность при работе в тяжелых климатических и грунтовых условиях.</p>
-                        <p class="detail-view__text">Техника поставляется полностью заправленной ГСМ. По желанию заказчика возможна комплектация гидромолотом или траншейным ковшом.</p>
-                    </section>
-
-                    <section class="detail-view__block">
-                        <h3 class="detail-view__subtitle">Технические характеристики</h3>
-                        <table class="data-table">
-                            <thead class="data-table__head">
-                                <tr class="data-table__row">
-                                    <th class="data-table__header-cell">Параметр</th>
-                                    <th class="data-table__header-cell">Значение</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Эксплуатационная масса</td>
-                                    <td class="data-table__cell">20 000 кг</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Модель двигателя</td>
-                                    <td class="data-table__cell">Komatsu SAA6D107E-1 (155 л.с.)</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Объем стандартного ковша</td>
-                                    <td class="data-table__cell">1.0 м³</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Максимальная глубина копания</td>
-                                    <td class="data-table__cell">6 620 мм</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Максимальный радиус копания</td>
-                                    <td class="data-table__cell">9 875 мм</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Транспортная длина × ширина × высота</td>
-                                    <td class="data-table__cell">9 425 × 2 800 × 3 040 мм</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Ширина гусеничной ленты</td>
-                                    <td class="data-table__cell">600 мм</td>
-                                </tr>
-                                <tr class="data-table__row">
-                                    <td class="data-table__cell">Стоимость 1 смены (8 часов)</td>
-                                    <td class="data-table__cell">18 000 руб. (без НДС)</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
-
-                    <section class="detail-view__block">
-                        <h3 class="detail-view__subtitle">Оформление аренды</h3>
-                        <a class="button button_primary machine-card__button" href="catalog.html">Выбрать смену в каталоге</a>
-                        <a class="button button_secondary machine-card__button" href="collection.html">Перейти в общую смету</a>
-                    </section>
-                </div>
-
+            <p class="request-status" id="detail-request" role="status" hidden></p>
+            <div class="detail-view__layout" id="detail-content" hidden>
+                <div class="detail-view__content"></div>
                 <aside class="rental-calculator" aria-labelledby="calculator-title">
-                    <h3 class="rental-calculator__title" id="calculator-title">Калькулятор итоговой стоимости аренды (Komatsu PC200-8 — 18 000 руб./смена)</h3>
+                    <h3 class="rental-calculator__title" id="calculator-title">Калькулятор итоговой стоимости аренды</h3>
                     <div class="rental-calculator__row">
                         <div class="rental-calculator__field">
                             <label class="rental-calculator__label" for="calc-units">Количество единиц:</label>
@@ -117,7 +43,7 @@
                         </div>
                     </div>
                     <p class="rental-calculator__summary">
-                        Предварительный итог (с НДС 20%): <span class="rental-calculator__total-value">64 800 руб.</span> (база 54 000 руб. + НДС 10 800 руб.)
+                        Предварительный итог (с НДС 20%): <span class="rental-calculator__total-value"></span>
                     </p>
                 </aside>
             </div>
