@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог спецтехники — «СпецТехАренда»</title>
     <link rel="stylesheet" href="src/css/style.css">
+    <script src="js/machines.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -27,121 +29,10 @@
     <main class="page__main" id="main-content" tabindex="-1">
         <section class="section page__section">
             <h2 class="section__title">Каталог строительной спецтехники</h2>
-            <p class="section__subtitle">Выберите необходимую технику для ознакомления с подробными характеристиками или добавления в смету аренды.</p>
+            <p class="section__subtitle">Выберите модель для просмотра характеристик и стоимости смены.</p>
 
-            <div class="catalog-grid">
-                <article class="machine-card">
-                    <h3 class="machine-card__title">Гусеничный экскаватор Komatsu PC200-8</h3>
-                    <div class="machine-card__media">
-                        <img class="machine-card__image" src="img/excavator.jpg" alt="Гусеничный экскаватор Komatsu PC200-8 на строительной площадке" width="560" height="320">
-                    </div>
-                    <p class="machine-card__description">Универсальный полноповоротный экскаватор для разработки грунтов 1–4 категории и рытья глубоких котлованов.</p>
-                    <div class="machine-card__specs">
-                        <div>
-                            <h4 class="machine-card__spec-title">Габариты</h4>
-                            <p>Д × Ш × В</p>
-                            <p>9 425 × 2 800 × 3 040 мм</p>
-                        </div>
-                        <div>
-                            <h4 class="machine-card__spec-title">Характеристики</h4>
-                            <ul>
-                                <li>Масса: 20 т</li>
-                                <li>Объём ковша: 1,0 м³</li>
-                                <li>Глубина копания: 6 620 мм</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <p class="machine-card__price">Стоимость смены: 18 000 руб.</p>
-                    <div class="machine-card__actions">
-                        <a class="button button_primary machine-card__button" href="detail.html">Подробнее о модели</a>
-                        <a class="button button_secondary machine-card__button" href="collection.html">Добавить в смету</a>
-                    </div>
-                </article>
-
-                <article class="machine-card">
-                    <h3 class="machine-card__title">Автокран Ивановец КС-45717К-1</h3>
-                    <div class="machine-card__media">
-                        <img class="machine-card__image" src="img/crane.jpg" alt="Автомобильный кран Ивановец КС-45717 грузоподъемностью 25 тонн" width="560" height="320">
-                    </div>
-                    <p class="machine-card__description">Маневренный автомобильный кран на шасси КАМАЗ для погрузочно-разгрузочных и строительно-монтажных работ.</p>
-                    <div class="machine-card__specs">
-                        <div>
-                            <h4 class="machine-card__spec-title">Габариты</h4>
-                            <p>Д × Ш × В</p>
-                            <p>11 850 × 2 500 × 3 950 мм</p>
-                        </div>
-                        <div>
-                            <h4 class="machine-card__spec-title">Характеристики</h4>
-                            <ul>
-                                <li>Грузоподъёмность: 25 т</li>
-                                <li>Длина стрелы: 21,0 м</li>
-                                <li>Колёсная формула: 6 × 4</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <p class="machine-card__price">Стоимость смены: 16 500 руб.</p>
-                    <div class="machine-card__actions">
-                        <a class="button button_primary machine-card__button" href="detail.html">Подробнее о модели</a>
-                        <a class="button button_secondary machine-card__button" href="collection.html">Добавить в смету</a>
-                    </div>
-                </article>
-
-                <article class="machine-card">
-                    <h3 class="machine-card__title">Бульдозер гусеничный ЧТЗ Б10М</h3>
-                    <div class="machine-card__media">
-                        <img class="machine-card__image" src="img/bulldozer.jpg" alt="Гусеничный бульдозер ЧТЗ Б10М с прямым отвалом" width="560" height="320">
-                    </div>
-                    <p class="machine-card__description">Тяжелый промышленный трактор с полусферическим отвалом для планировки площадок и перемещения больших объемов грунта.</p>
-                    <div class="machine-card__specs">
-                        <div>
-                            <h4 class="machine-card__spec-title">Габариты</h4>
-                            <p>Д × Ш × В</p>
-                            <p>5 340 × 3 420 × 3 250 мм</p>
-                        </div>
-                        <div>
-                            <h4 class="machine-card__spec-title">Характеристики</h4>
-                            <ul>
-                                <li>Масса: 19,2 т</li>
-                                <li>Мощность двигателя: 180 л. с.</li>
-                                <li>Тяговый класс: 10</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <p class="machine-card__price">Стоимость смены: 19 000 руб.</p>
-                    <div class="machine-card__actions">
-                        <a class="button button_primary machine-card__button" href="detail.html">Подробнее о модели</a>
-                        <a class="button button_secondary machine-card__button" href="collection.html">Добавить в смету</a>
-                    </div>
-                </article>
-
-                <article class="machine-card">
-                    <h3 class="machine-card__title">Экскаватор-погрузчик JCB 3CX Super</h3>
-                    <div class="machine-card__media">
-                        <img class="machine-card__image" src="img/loader.jpg" alt="Экскаватор-погрузчик JCB 3CX Super с фронтальным ковшом" width="560" height="320">
-                    </div>
-                    <p class="machine-card__description">Компактная и многофункциональная машина, совмещающая функции фронтального погрузчика и обратного экскаватора.</p>
-                    <div class="machine-card__specs">
-                        <div>
-                            <h4 class="machine-card__spec-title">Габариты</h4>
-                            <p>Д × Ш × В</p>
-                            <p>5 620 × 2 360 × 3 610 мм</p>
-                        </div>
-                        <div>
-                            <h4 class="machine-card__spec-title">Характеристики</h4>
-                            <ul>
-                                <li>Масса: 8,1 т</li>
-                                <li>Объём фронтального ковша: 1,1 м³</li>
-                                <li>Глубина копания: 5 460 мм</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <p class="machine-card__price">Стоимость смены: 14 000 руб.</p>
-                    <div class="machine-card__actions">
-                        <a class="button button_primary machine-card__button" href="detail.html">Подробнее о модели</a>
-                        <a class="button button_secondary machine-card__button" href="collection.html">Добавить в смету</a>
-                    </div>
-                </article>
-            </div>
+            <div class="catalog-grid" id="catalog-container"></div>
+            <noscript><p>Включите JavaScript, чтобы увидеть каталог техники.</p></noscript>
         </section>
     </main>
 
