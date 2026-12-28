@@ -4,58 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Детальный обзор — «СпецТехАренда»</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
-<body class="page">
-    <a class="skip-link" href="#main-content">К основному содержимому</a>
-    <header class="header page__header">
-        <div class="header__container">
-            <h1 class="header__title">СпецТехАренда — Каталог строительной спецтехники</h1>
-            <p class="header__subtitle">Аренда тяжелой землеройной, грузоподъемной и дорожной техники для строительных объектов</p>
-            <nav class="nav" aria-label="Основная навигация">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог техники</a></li>
-                    <li class="nav__item"><a class="nav__link nav__link_active" aria-current="page" href="detail.html">Детальный обзор</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html">Смета аренды</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформить заказ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="page__main" id="main-content" tabindex="-1">
-        <article class="section detail-view page__section">
-            <a class="detail-view__back-link" href="catalog.html">&larr; Вернуться в каталог спецтехники</a>
-            <p class="request-status" id="detail-request" role="status" hidden></p>
-            <div class="detail-view__layout" id="detail-content" hidden>
-                <div class="detail-view__content"></div>
-                <aside class="rental-calculator" aria-labelledby="calculator-title">
-                    <h3 class="rental-calculator__title" id="calculator-title">Калькулятор итоговой стоимости аренды</h3>
-                    <div class="rental-calculator__row">
-                        <div class="rental-calculator__field">
-                            <label class="rental-calculator__label" for="calc-units">Количество единиц:</label>
-                            <input class="rental-calculator__input" type="number" id="calc-units" name="calc_units" value="1" min="1" max="20">
-                        </div>
-                        <div class="rental-calculator__field">
-                            <label class="rental-calculator__label" for="calc-shifts">Количество смен (по 8 ч):</label>
-                            <input class="rental-calculator__input" type="number" id="calc-shifts" name="calc_shifts" value="3" min="1" max="90">
-                        </div>
-                    </div>
-                    <p class="rental-calculator__summary">
-                        Предварительный итог (с НДС 20%): <span class="rental-calculator__total-value"></span>
-                    </p>
-                </aside>
-            </div>
-        </article>
-    </main>
-
-    <footer class="footer page__footer">
-        <div class="footer__container">
-            <p class="footer__text">&copy; 2026 ООО «СпецТехАренда». Все права защищены.</p>
-            <p class="footer__text">Контактный телефон: <a class="footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a> | Email: <a class="footer__link" href="mailto:order@specteh-arenda.ru">order@specteh-arenda.ru</a></p>
-            <address class="footer__address">Адрес базы спецтехники: г. Москва, Проектируемый проезд № 4062, д. 6</address>
-        </div>
-    </footer>
+<body>
+    <div id="app"></div>
+    <noscript>Включите JavaScript для работы приложения.</noscript>
 </body>
 </html>

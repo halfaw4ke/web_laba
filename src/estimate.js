@@ -1,4 +1,4 @@
-import { formatNumber } from "./ui.js";
+import { formatNumber } from "./format.js";
 
 const estimateKey = "specteh.estimate";
 

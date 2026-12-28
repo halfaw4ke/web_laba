@@ -88,68 +88,6 @@ body {
   }
 }
 
-.header {
-  background-color: $color-dark;
-  color: $color-text-light;
-  padding: $spacing-md 0;
-  border-bottom: 4px solid $color-primary;
-
-  &__container {
-    max-width: $container-max-width;
-    margin: 0 auto;
-    padding-inline: var(--gutter);
-  }
-
-  &__title {
-    margin: 0 0 $spacing-xs 0;
-    font-size: clamp(1.25rem, 3vw, $font-size-h1);
-    font-weight: 700;
-    color: $color-text-light;
-  }
-
-  &__subtitle {
-    margin: 0 0 $spacing-md 0;
-    font-size: $font-size-base;
-    color: $color-bg-muted;
-  }
-}
-
-.nav {
-  background-color: $color-dark-secondary;
-  padding: $spacing-xs;
-  border-radius: $border-radius-sm;
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px $spacing-xs;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  &__link {
-    display: inline-block;
-    padding: $spacing-xs $spacing-sm;
-    color: $color-text-light;
-    text-decoration: none;
-    font-weight: 500;
-    border-radius: $border-radius-sm;
-    transition: background-color $transition-base, color $transition-base;
-
-    &:hover {
-      background-color: $color-primary;
-      color: $color-dark;
-    }
-
-    &_active {
-      background-color: $color-primary;
-      color: $color-dark;
-      font-weight: 700;
-    }
-  }
-}
-
 .button {
   display: inline-block;
   padding: 10px 18px;
@@ -654,41 +592,6 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: $spacing-xs;
-  }
-}
-
-.footer {
-  background-color: $color-dark;
-  color: $color-bg-muted;
-  padding: $spacing-lg 0;
-  border-top: 4px solid $color-primary;
-
-  &__container {
-    max-width: $container-max-width;
-    margin: 0 auto;
-    padding-inline: var(--gutter);
-  }
-
-  &__text {
-    margin: 0 0 $spacing-xs 0;
-    font-size: $font-size-sm;
-  }
-
-  &__link {
-    color: $color-primary;
-    text-decoration: none;
-    transition: color $transition-base;
-
-    &:hover {
-      color: $color-text-light;
-      text-decoration: underline;
-    }
-  }
-
-  &__address {
-    font-style: normal;
-    font-size: $font-size-sm;
-    color: $color-bg-muted;
   }
 }
 

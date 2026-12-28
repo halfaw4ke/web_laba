@@ -15,14 +15,6 @@ async function request(path, options) {
     return await response.json();
 }
 
-export function getMachines() {
-    return request("/machines");
-}
-
-export function getMachine(id) {
-    return request(`/machines/${encodeURIComponent(id)}`);
-}
-
 export function getOrders() {
     return request("/orders");
 }

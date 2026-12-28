@@ -4,45 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог спецтехники — «СпецТехАренда»</title>
+    <link rel="icon" href="data:,">
     <script type="module" src="/src/main.js"></script>
 </head>
-<body class="page">
-    <a class="skip-link" href="#main-content">К основному содержимому</a>
-    <header class="header page__header">
-        <div class="header__container">
-            <h1 class="header__title">СпецТехАренда — Каталог строительной спецтехники</h1>
-            <p class="header__subtitle">Аренда тяжелой землеройной, грузоподъемной и дорожной техники для строительных объектов</p>
-            <nav class="nav" aria-label="Основная навигация">
-                <ul class="nav__list">
-                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
-                    <li class="nav__item"><a class="nav__link nav__link_active" aria-current="page" href="catalog.html">Каталог техники</a></li>
-                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор</a></li>
-                    <li class="nav__item"><a class="nav__link" href="collection.html">Смета аренды</a></li>
-                    <li class="nav__item"><a class="nav__link" href="checkout.html">Оформить заказ</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main class="page__main" id="main-content" tabindex="-1">
-        <section class="section page__section">
-            <h2 class="section__title">Каталог строительной спецтехники</h2>
-            <p class="section__subtitle">Выберите модель для просмотра характеристик и стоимости смены.</p>
-
-            <p><a class="button button_primary" href="collection.html">Смета аренды <span id="estimate-count"></span></a></p>
-            <p class="request-status" id="catalog-request" role="status" hidden></p>
-            <p id="catalog-status" role="status"></p>
-            <div class="catalog-grid" id="catalog-container"></div>
-            <noscript><p>Включите JavaScript, чтобы увидеть каталог техники.</p></noscript>
-        </section>
-    </main>
-
-    <footer class="footer page__footer">
-        <div class="footer__container">
-            <p class="footer__text">&copy; 2026 ООО «СпецТехАренда». Все права защищены.</p>
-            <p class="footer__text">Контактный телефон: <a class="footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a> | Email: <a class="footer__link" href="mailto:order@specteh-arenda.ru">order@specteh-arenda.ru</a></p>
-            <address class="footer__address">Адрес базы спецтехники: г. Москва, Проектируемый проезд № 4062, д. 6</address>
-        </div>
-    </footer>
+<body>
+    <div id="app"></div>
+    <noscript>Включите JavaScript для работы приложения.</noscript>
 </body>
 </html>
