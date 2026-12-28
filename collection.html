@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body class="page">
+    <a class="skip-link" href="#main-content">К основному содержимому</a>
     <header class="header page__header">
         <div class="header__container">
             <h1 class="header__title">СпецТехАренда — Каталог строительной спецтехники</h1>
@@ -15,82 +16,87 @@
                 <ul class="nav__list">
                     <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
                     <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог техники</a></li>
-                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор (Komatsu PC200-8)</a></li>
-                    <li class="nav__item"><a class="nav__link nav__link_active" href="collection.html">Смета аренды</a></li>
+                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор</a></li>
+                    <li class="nav__item"><a class="nav__link nav__link_active" aria-current="page" href="collection.html">Смета аренды</a></li>
                     <li class="nav__item"><a class="nav__link" href="checkout.html">Оформить заказ</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="page__main">
+    <main class="page__main" id="main-content" tabindex="-1">
         <section class="section page__section">
-            <h2 class="section__title">Смета аренды заказанной спецтехники</h2>
+            <h2 class="section__title" id="estimate-title">Смета аренды заказанной спецтехники</h2>
             <p class="section__subtitle">Предварительный расчет стоимости аренды выбранных единиц техники на строительный объект с учетом налога на добавленную стоимость (НДС 20%).</p>
 
-            <table class="data-table">
-                <thead class="data-table__head">
-                    <tr class="data-table__row">
-                        <th class="data-table__header-cell" rowspan="2">Категория работ</th>
-                        <th class="data-table__header-cell" rowspan="2">Вид техники</th>
-                        <th class="data-table__header-cell" colspan="2">Объем заказа</th>
-                        <th class="data-table__header-cell" colspan="2">Расчет стоимости (руб.)</th>
-                    </tr>
-                    <tr class="data-table__row">
-                        <th class="data-table__header-cell">Количество единиц</th>
-                        <th class="data-table__header-cell">Количество смен</th>
-                        <th class="data-table__header-cell">Стоимость смены</th>
-                        <th class="data-table__header-cell">Итого</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="data-table__row">
-                        <td class="data-table__cell data-table__cell_group" rowspan="2">Земляные работы</td>
-                        <td class="data-table__cell">Гусеничный экскаватор Komatsu PC200-8</td>
-                        <td class="data-table__cell data-table__cell_numeric">2</td>
-                        <td class="data-table__cell data-table__cell_numeric">5</td>
-                        <td class="data-table__cell data-table__cell_numeric">18 000</td>
-                        <td class="data-table__cell data-table__cell_numeric">180 000</td>
-                    </tr>
-                    <tr class="data-table__row">
-                        <td class="data-table__cell">Бульдозер гусеничный ЧТЗ Б10М</td>
-                        <td class="data-table__cell data-table__cell_numeric">1</td>
-                        <td class="data-table__cell data-table__cell_numeric">4</td>
-                        <td class="data-table__cell data-table__cell_numeric">19 000</td>
-                        <td class="data-table__cell data-table__cell_numeric">76 000</td>
-                    </tr>
-                    <tr class="data-table__row">
-                        <td class="data-table__cell data-table__cell_group">Монтажные работы</td>
-                        <td class="data-table__cell">Автокран Ивановец КС-45717К-1 (25 т)</td>
-                        <td class="data-table__cell data-table__cell_numeric">1</td>
-                        <td class="data-table__cell data-table__cell_numeric">3</td>
-                        <td class="data-table__cell data-table__cell_numeric">16 500</td>
-                        <td class="data-table__cell data-table__cell_numeric">49 500</td>
-                    </tr>
-                    <tr class="data-table__row">
-                        <td class="data-table__cell data-table__cell_group">Погрузочные работы</td>
-                        <td class="data-table__cell">Экскаватор-погрузчик JCB 3CX Super</td>
-                        <td class="data-table__cell data-table__cell_numeric">2</td>
-                        <td class="data-table__cell data-table__cell_numeric">2</td>
-                        <td class="data-table__cell data-table__cell_numeric">14 000</td>
-                        <td class="data-table__cell data-table__cell_numeric">56 000</td>
-                    </tr>
-                </tbody>
-                <tfoot class="data-table__foot">
-                    <tr class="data-table__row">
-                        <th class="data-table__foot-label" colspan="5">Итого без учета НДС:</th>
-                        <td class="data-table__foot-value">361 500 руб.</td>
-                    </tr>
-                    <tr class="data-table__row">
-                        <th class="data-table__foot-label" colspan="5">Сумма НДС (20%):</th>
-                        <td class="data-table__foot-value">72 300 руб.</td>
-                    </tr>
-                    <tr class="data-table__row">
-                        <th class="data-table__foot-label" colspan="5">Всего к оплате с учетом НДС:</th>
-                        <td class="data-table__foot-value data-table__foot-value_accent">433 800 руб.</td>
-                    </tr>
-                </tfoot>
-            </table>
+            <div class="table-scroll" role="region" aria-labelledby="estimate-title" tabindex="0">
+                <table class="data-table">
+                    <colgroup span="2"></colgroup>
+                    <colgroup span="2"></colgroup>
+                    <colgroup span="2"></colgroup>
+                    <thead class="data-table__head">
+                        <tr class="data-table__row">
+                            <th class="data-table__header-cell" scope="col" rowspan="2">Категория работ</th>
+                            <th class="data-table__header-cell" scope="col" rowspan="2">Вид техники</th>
+                            <th class="data-table__header-cell" scope="colgroup" colspan="2">Объем заказа</th>
+                            <th class="data-table__header-cell" scope="colgroup" colspan="2">Расчет стоимости (руб.)</th>
+                        </tr>
+                        <tr class="data-table__row">
+                            <th class="data-table__header-cell" scope="col">Количество единиц</th>
+                            <th class="data-table__header-cell" scope="col">Количество смен</th>
+                            <th class="data-table__header-cell" scope="col">Стоимость смены</th>
+                            <th class="data-table__header-cell" scope="col">Итого</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="data-table__row">
+                            <td class="data-table__cell data-table__cell_group" rowspan="2">Земляные работы</td>
+                            <td class="data-table__cell">Гусеничный экскаватор Komatsu PC200-8</td>
+                            <td class="data-table__cell data-table__cell_numeric">2</td>
+                            <td class="data-table__cell data-table__cell_numeric">5</td>
+                            <td class="data-table__cell data-table__cell_numeric">18 000</td>
+                            <td class="data-table__cell data-table__cell_numeric">180 000</td>
+                        </tr>
+                        <tr class="data-table__row">
+                            <td class="data-table__cell">Бульдозер гусеничный ЧТЗ Б10М</td>
+                            <td class="data-table__cell data-table__cell_numeric">1</td>
+                            <td class="data-table__cell data-table__cell_numeric">4</td>
+                            <td class="data-table__cell data-table__cell_numeric">19 000</td>
+                            <td class="data-table__cell data-table__cell_numeric">76 000</td>
+                        </tr>
+                        <tr class="data-table__row">
+                            <td class="data-table__cell data-table__cell_group">Монтажные работы</td>
+                            <td class="data-table__cell">Автокран Ивановец КС-45717К-1 (25 т)</td>
+                            <td class="data-table__cell data-table__cell_numeric">1</td>
+                            <td class="data-table__cell data-table__cell_numeric">3</td>
+                            <td class="data-table__cell data-table__cell_numeric">16 500</td>
+                            <td class="data-table__cell data-table__cell_numeric">49 500</td>
+                        </tr>
+                        <tr class="data-table__row">
+                            <td class="data-table__cell data-table__cell_group">Погрузочные работы</td>
+                            <td class="data-table__cell">Экскаватор-погрузчик JCB 3CX Super</td>
+                            <td class="data-table__cell data-table__cell_numeric">2</td>
+                            <td class="data-table__cell data-table__cell_numeric">2</td>
+                            <td class="data-table__cell data-table__cell_numeric">14 000</td>
+                            <td class="data-table__cell data-table__cell_numeric">56 000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="data-table__foot">
+                        <tr class="data-table__row">
+                            <th class="data-table__foot-label" colspan="5">Итого без учета НДС:</th>
+                            <td class="data-table__foot-value">361 500 руб.</td>
+                        </tr>
+                        <tr class="data-table__row">
+                            <th class="data-table__foot-label" colspan="5">Сумма НДС (20%):</th>
+                            <td class="data-table__foot-value">72 300 руб.</td>
+                        </tr>
+                        <tr class="data-table__row">
+                            <th class="data-table__foot-label" colspan="5">Всего к оплате с учетом НДС:</th>
+                            <td class="data-table__foot-value data-table__foot-value_accent">433 800 руб.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
 
             <a class="button button_primary machine-card__button" href="checkout.html">Перейти к оформлению заказа</a>
             <a class="button button_secondary machine-card__button" href="catalog.html">Добавить еще технику из каталога</a>

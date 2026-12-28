@@ -1,4 +1,4 @@
-@import 'variables';
+@use 'variables' as *;
 
 *,
 *::before,
@@ -17,22 +17,74 @@ body {
 }
 
 .page {
+  --gutter: 0.75rem;
+  --panel-padding: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "header" "main" "footer";
+  gap: $spacing-md;
+  min-height: 100vh;
+  overflow-wrap: anywhere;
+
   &__header {
-    margin-bottom: $spacing-lg;
+    grid-area: header;
   }
 
   &__main {
+    grid-area: main;
+    min-width: 0;
+    width: 100%;
     max-width: $container-max-width;
-    margin: 0 auto $spacing-lg auto;
-    padding: 0 $spacing-md;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: $spacing-md;
   }
 
-  &__section {
-    margin-bottom: $spacing-lg;
+  &__content {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-md;
+  }
+
+  &__aside {
+    align-self: start;
   }
 
   &__footer {
-    margin-top: $spacing-lg;
+    grid-area: footer;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid $color-dark;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px $color-bg-card;
+}
+
+.header :focus-visible,
+.footer :focus-visible,
+.rental-calculator :focus-visible {
+  outline-color: $color-bg-card;
+  box-shadow: 0 0 0 2px $color-dark;
+}
+
+.skip-link {
+  position: absolute;
+  inset: 0 auto auto var(--gutter);
+  z-index: 20;
+  transform: translateY(-120%);
+  padding: $spacing-xs $spacing-sm;
+  background: $color-bg-card;
+  color: $color-dark;
+
+  &:focus {
+    top: $spacing-xs;
+    transform: none;
   }
 }
 
@@ -45,12 +97,12 @@ body {
   &__container {
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $spacing-md;
+    padding-inline: var(--gutter);
   }
 
   &__title {
     margin: 0 0 $spacing-xs 0;
-    font-size: $font-size-h1;
+    font-size: clamp(1.25rem, 3vw, $font-size-h1);
     font-weight: 700;
     color: $color-text-light;
   }
@@ -68,15 +120,12 @@ body {
   border-radius: $border-radius-sm;
 
   &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px $spacing-xs;
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  &__item {
-    display: inline-block;
-    margin-right: $spacing-xs;
-    margin-bottom: 4px;
   }
 
   &__link {
@@ -90,16 +139,12 @@ body {
 
     &:hover {
       background-color: $color-primary;
-      color: $color-text-light;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-      outline-offset: 2px;
+      color: $color-dark;
     }
 
     &_active {
       background-color: $color-primary;
+      color: $color-dark;
       font-weight: 700;
     }
   }
@@ -122,17 +167,13 @@ body {
     transform: translateY(-2px);
   }
 
-  &:focus-visible {
-    outline: 3px solid $color-dark;
-    outline-offset: 2px;
-  }
-
   &_primary {
     background-color: $color-primary;
-    color: $color-text-light;
+    color: $color-dark;
 
     &:hover {
       background-color: $color-primary-hover;
+      color: $color-text-light;
     }
   }
 
@@ -150,7 +191,7 @@ body {
 
 .hero {
   background-color: $color-bg-card;
-  padding: $spacing-lg;
+  padding: var(--panel-padding);
   border: 1px solid $color-border;
   border-left: 6px solid $color-primary;
   border-radius: $border-radius-md;
@@ -175,7 +216,7 @@ body {
 
 .section {
   background-color: $color-bg-card;
-  padding: $spacing-lg;
+  padding: var(--panel-padding);
   border: 1px solid $color-border;
   border-radius: $border-radius-md;
   box-shadow: $shadow-card;
@@ -229,9 +270,19 @@ body {
   }
 }
 
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: $spacing-md;
+}
+
 .machine-card {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
   background-color: $color-bg-card;
-  padding: $spacing-md;
+  padding: var(--panel-padding);
   border: 1px solid $color-border;
   border-radius: $border-radius-md;
   box-shadow: $shadow-card;
@@ -243,7 +294,7 @@ body {
   }
 
   &__title {
-    margin: 0 0 $spacing-sm 0;
+    margin: 0;
     font-size: $font-size-h3;
     color: $color-text-main;
   }
@@ -262,14 +313,24 @@ body {
     display: block;
     max-width: 100%;
     height: auto;
+  }
+
+  .catalog-grid &__media {
+    display: block;
+    margin: 0;
+  }
+
+  .catalog-grid &__image {
+    width: 100%;
+    aspect-ratio: 7 / 4;
     object-fit: cover;
   }
 
   &__dimensions-badge {
     position: absolute;
     bottom: 12px;
-    left: 12px;
-    z-index: 2;
+    inset-inline: 0.5rem;
+    width: fit-content;
     padding: 6px 12px;
     background-color: $color-overlay-dark;
     color: $color-text-light;
@@ -280,21 +341,46 @@ body {
   }
 
   &__description {
-    margin: 0 0 $spacing-sm 0;
+    margin: 0;
     color: $color-text-secondary;
   }
 
   &__specs {
-    margin: 0 0 $spacing-md 0;
-    padding-left: $spacing-md;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-xs;
+    padding-top: $spacing-xs;
+    border-top: 1px solid $color-border;
+    font-size: $font-size-sm;
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    ul {
+      padding-left: 1.1em;
+    }
   }
 
-  &__spec-item {
-    margin-bottom: 4px;
+  &__spec-title {
+    margin: 0 0 0.25rem;
+  }
 
-    &_price {
-      font-weight: 700;
-      color: $color-primary-hover;
+  &__price {
+    margin: auto 0 0;
+    font-weight: 700;
+    color: $color-primary-hover;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+
+    .button {
+      flex: 1 1 9rem;
+      margin: 0;
     }
   }
 
@@ -305,13 +391,10 @@ body {
 }
 
 .rental-calculator {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  align-self: start;
   background-color: $color-dark;
   color: $color-text-light;
   padding: $spacing-md;
-  margin-bottom: $spacing-md;
   border: 2px solid $color-primary;
   border-radius: $border-radius-md;
   box-shadow: $shadow-sticky;
@@ -323,27 +406,31 @@ body {
   }
 
   &__row {
-    margin-bottom: $spacing-xs;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__field {
+    display: flex;
+    flex: 1 1 7rem;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
   }
 
   &__label {
-    display: inline-block;
-    margin-right: $spacing-xs;
     font-size: $font-size-sm;
   }
 
   &__input {
-    width: 80px;
+    width: 6rem;
+    max-width: 100%;
     padding: 4px 8px;
-    margin-right: $spacing-md;
     font-family: $font-family-base;
     font-size: $font-size-sm;
     border: 1px solid $color-border;
     border-radius: $border-radius-sm;
-
-    &:focus-visible {
-      outline: 2px solid $color-primary;
-    }
   }
 
   &__summary {
@@ -361,6 +448,12 @@ body {
 }
 
 .detail-view {
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacing-md;
+  }
+
   &__back-link {
     display: inline-block;
     margin-bottom: $spacing-md;
@@ -386,6 +479,17 @@ body {
 
   &__text {
     margin: 0 0 $spacing-sm 0;
+  }
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: $spacing-md;
+
+  .data-table {
+    min-width: 44rem;
+    margin-bottom: 0;
   }
 }
 
@@ -458,9 +562,14 @@ body {
 }
 
 .order-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+
   &__fieldset {
-    margin: 0 0 $spacing-md 0;
-    padding: $spacing-md;
+    min-width: 0;
+    margin: 0;
+    padding: var(--panel-padding);
     border: 1px solid $color-border;
     border-radius: $border-radius-sm;
     background-color: $color-bg-page;
@@ -473,12 +582,21 @@ body {
   }
 
   &__group {
-    margin-bottom: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    & + & {
+      margin-top: $spacing-md;
+    }
+
+    &_choice {
+      flex-direction: row;
+      align-items: baseline;
+    }
   }
 
   &__label {
-    display: block;
-    margin-bottom: 6px;
     font-weight: 600;
     color: $color-text-main;
 
@@ -493,7 +611,7 @@ body {
   &__select,
   &__textarea {
     width: 100%;
-    max-width: 600px;
+    max-width: 38rem;
     padding: 10px 12px;
     font-family: $font-family-base;
     font-size: $font-size-base;
@@ -506,26 +624,25 @@ body {
     &:hover {
       border-color: $color-dark-secondary;
     }
-
-    &:focus-visible {
-      outline: none;
-      border-color: $color-primary;
-      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.25);
-    }
   }
 
   &__radio-item {
-    margin-bottom: $spacing-xs;
+    display: flex;
+    align-items: baseline;
+    gap: $spacing-xs;
   }
 
   &__radio,
   &__checkbox {
-    margin-right: $spacing-xs;
+    flex: 0 0 auto;
+    margin: 0;
     cursor: pointer;
   }
 
-  &__button {
-    margin-right: $spacing-sm;
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
   }
 }
 
@@ -538,7 +655,7 @@ body {
   &__container {
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $spacing-md;
+    padding-inline: var(--gutter);
   }
 
   &__text {
@@ -561,5 +678,45 @@ body {
     font-style: normal;
     font-size: $font-size-sm;
     color: $color-bg-muted;
+  }
+}
+
+@media (min-width: 768px) {
+  .page {
+    --gutter: 1.5rem;
+    --panel-padding: 1.5rem;
+  }
+
+  .page__main_split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    --gutter: 2rem;
+    --panel-padding: 1.5rem;
+  }
+
+  .catalog-grid {
+    gap: $spacing-lg;
+  }
+
+  .page__main_split,
+  .detail-view__layout {
+    gap: $spacing-lg;
+  }
+
+  .page__main_split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .detail-view__layout {
+    grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  }
+
+  .rental-calculator {
+    position: sticky;
+    top: 1rem;
   }
 }

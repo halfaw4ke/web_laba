@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body class="page">
+    <a class="skip-link" href="#main-content">К основному содержимому</a>
     <header class="header page__header">
         <div class="header__container">
             <h1 class="header__title">СпецТехАренда — Каталог строительной спецтехники</h1>
@@ -15,15 +16,15 @@
                 <ul class="nav__list">
                     <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
                     <li class="nav__item"><a class="nav__link" href="catalog.html">Каталог техники</a></li>
-                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор (Komatsu PC200-8)</a></li>
+                    <li class="nav__item"><a class="nav__link" href="detail.html">Детальный обзор</a></li>
                     <li class="nav__item"><a class="nav__link" href="collection.html">Смета аренды</a></li>
-                    <li class="nav__item"><a class="nav__link nav__link_active" href="checkout.html">Оформить заказ</a></li>
+                    <li class="nav__item"><a class="nav__link nav__link_active" aria-current="page" href="checkout.html">Оформить заказ</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main class="page__main">
+    <main class="page__main" id="main-content" tabindex="-1">
         <section class="section page__section">
             <h2 class="section__title">Форма заказа строительной спецтехники</h2>
             <p class="section__subtitle">Заполните реквизиты организации и параметры подачи техники на объект. Все поля обязательны для заполнения.</p>
@@ -71,8 +72,8 @@
                         </select>
                     </div>
 
-                    <div class="order-form__group">
-                        <span class="order-form__label">Необходимость водителя-оператора:</span>
+                    <div class="order-form__group" role="group" aria-labelledby="operator-label">
+                        <span class="order-form__label" id="operator-label">Необходимость водителя-оператора:</span>
                         <div class="order-form__radio-item">
                             <input class="order-form__radio" type="radio" id="operator-yes" name="need_operator" value="yes" required checked>
                             <label class="order-form__label_inline" for="operator-yes">Да, требуется экипаж (водитель-оператор арендодателя)</label>
@@ -88,14 +89,16 @@
                         <textarea class="order-form__textarea" id="task-description" name="task_description" rows="5" minlength="15" maxlength="1000" placeholder="Укажите адрес объекта, тип грунта, наличие подъездных путей и объем планируемых работ..." required></textarea>
                     </div>
 
-                    <div class="order-form__group">
+                    <div class="order-form__group order-form__group_choice">
                         <input class="order-form__checkbox" type="checkbox" id="terms-agree" name="terms_agree" value="agreed" required>
                         <label class="order-form__label_inline" for="terms-agree">Подтверждаю достоверность реквизитов и согласен с условиями договора аренды спецтехники</label>
                     </div>
                 </fieldset>
 
-                <button class="button button_primary order-form__button" type="submit">Отправить заявку на заказ техники</button>
-                <button class="button button_secondary order-form__button" type="reset">Очистить форму</button>
+                <div class="order-form__actions">
+                    <button class="button button_primary order-form__button" type="submit">Отправить заявку на заказ техники</button>
+                    <button class="button button_secondary order-form__button" type="reset">Очистить форму</button>
+                </div>
             </form>
         </section>
     </main>
