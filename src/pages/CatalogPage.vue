@@ -1,29 +1,38 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, reactive } from "vue";
 import ItemList from "../components/ItemList.vue";
+import FilterBar from "../components/FilterBar.vue";
 import PageSection from "../components/PageSection.vue";
-import { useEstimate } from "../useEstimate.js";
 
 const props = defineProps({
-    machines: { type: Array, required: true }
+    machines: Array,
+    entries: Array
 });
+const emit = defineEmits(["add-to-estimate", "update-shifts"]);
 
-const { entries, update } = useEstimate(props.machines);
-const selectedIds = computed(() => entries.value.map((entry) => entry.machineId));
-const status = ref("");
+const defaults = { search: "", capacity: "", operator: false, sort: "" };
+const filters = reactive({ ...defaults });
 
-function selectMachine(machine) {
-    if (!machine.available || selectedIds.value.includes(machine.id)) {
-        return;
-    }
-
-    try {
-        update([...entries.value, { machineId: machine.id, shifts: 1 }]);
-        status.value = machine.brand + ": в смету добавлена 1 смена.";
-    } catch {
-        status.value = "Не удалось сохранить смету в браузере.";
-    }
+function resetFilters() {
+    Object.assign(filters, defaults);
 }
+
+const filteredAndSortedItems = computed(() => {
+    const query = filters.search.toLowerCase();
+    const result = props.machines.filter(machine => {
+        const name = machine.type + " " + machine.brand;
+        return name.toLowerCase().includes(query)
+            && machine.capacityTons >= filters.capacity
+            && (!filters.operator || machine.withOperator);
+    });
+
+    // filter уже вернул новый массив, поэтому порядок исходных машин сохранится.
+    if (filters.sort === "cheap") result.sort((a, b) => a.shiftPrice - b.shiftPrice);
+    if (filters.sort === "expensive") result.sort((a, b) => b.shiftPrice - a.shiftPrice);
+    if (filters.sort === "new") result.sort((a, b) => b.productionYear - a.productionYear);
+    if (filters.sort === "old") result.sort((a, b) => a.productionYear - b.productionYear);
+    return result;
+});
 </script>
 
 <template>
@@ -31,11 +40,13 @@ function selectMachine(machine) {
         <PageSection>
             <template #header>
                 <h2 class="section__title">Каталог строительной спецтехники</h2>
-                <p class="section__subtitle">Выберите модель для просмотра характеристик и стоимости смены.</p>
             </template>
-            <p id="catalog-status" role="status">{{ status }}</p>
-            <ItemList v-if="machines.length" :items="machines" :selected-ids="selectedIds" @select="selectMachine" />
-            <p v-else>В каталоге пока нет техники.</p>
+            <FilterBar v-model:search="filters.search" v-model:capacity="filters.capacity"
+                v-model:operator="filters.operator" v-model:sort="filters.sort" @reset="resetFilters" />
+            <p role="status">Найдено моделей: {{ filteredAndSortedItems.length }} из {{ machines.length }}</p>
+            <ItemList :items="filteredAndSortedItems" :entries="entries" @reset="resetFilters"
+                @add-to-estimate="emit('add-to-estimate', $event)"
+                @update-shifts="(id, shifts) => emit('update-shifts', id, shifts)" />
             <template #footer>
                 <a class="button button_primary" href="collection.html">Смета аренды ({{ entries.length }})</a>
             </template>

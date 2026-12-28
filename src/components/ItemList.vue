@@ -3,14 +3,14 @@ import MachineCard from "./MachineCard.vue";
 
 defineProps({
     items: { type: Array, required: true },
-    selectedIds: { type: Array, default: () => [] }
+    entries: { type: Array, default: () => [] }
 });
 
-const emit = defineEmits(["select"]);
+const emit = defineEmits(["add-to-estimate", "update-shifts", "reset"]);
 </script>
 
 <template>
-    <div class="catalog-grid">
+    <div v-if="items.length" class="catalog-grid">
         <MachineCard
             v-for="item in items"
             :key="item.id"
@@ -27,8 +27,13 @@ const emit = defineEmits(["select"]);
             :dimensions="item.dimensions"
             :specs="item.specs"
             :available="item.available"
-            :selected="selectedIds.includes(item.id)"
-            @select="emit('select', item)"
+            :shifts="entries.find(entry => entry.machineId === item.id)?.shifts"
+            @add-to-estimate="emit('add-to-estimate', $event)"
+            @update-shifts="(id, shifts) => emit('update-shifts', id, shifts)"
         />
+    </div>
+    <div v-else role="status">
+        <p>По вашему запросу ничего не найдено</p>
+        <button class="button button_primary" @click="emit('reset')">Сбросить фильтры</button>
     </div>
 </template>

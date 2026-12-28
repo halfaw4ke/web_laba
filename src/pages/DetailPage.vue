@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted } from "vue";
+import { computed, ref } from "vue";
 import MachineCard from "../components/MachineCard.vue";
 import { formatRubles } from "../estimate.js";
 
@@ -20,11 +20,6 @@ const estimate = computed(() => {
         : "Укажите количество техники и смен";
 });
 
-onMounted(() => {
-    if (machine) {
-        document.title = machine.type + " " + machine.brand + " — «СпецТехАренда»";
-    }
-});
 </script>
 
 <template>
