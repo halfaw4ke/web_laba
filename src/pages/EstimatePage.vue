@@ -1,63 +1,17 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { getOrders } from "../api.js";
-import { calculateEstimate, formatRubles } from "../estimate.js";
+import { formatRubles } from "../estimate.js";
 import { formatNumber } from "../format.js";
-import { useEstimate } from "../useEstimate.js";
 
-const props = defineProps({
-    machines: { type: Array, required: true }
+
+defineProps({
+    estimate: { type: Object, required: true }
 });
-
-const { entries, update } = useEstimate(props.machines);
-const estimate = computed(() => calculateEstimate(entries.value, props.machines));
-const status = ref("");
+const emit = defineEmits(["update-shifts", "remove"]);
 const orders = ref([]);
 const ordersState = ref("loading");
 const ordersMessage = ref("Загружаем заявки…");
-const catalogLink = ref(null);
-const increaseButtons = new Map();
-const removeButtons = new Map();
-
-function registerButton(buttons, id, element) {
-    if (element) {
-        buttons.set(id, element);
-    } else {
-        buttons.delete(id);
-    }
-}
-
-async function changeShifts(id, change) {
-    const entry = entries.value.find((item) => item.machineId === id);
-    if (!entry) {
-        return;
-    }
-
-    const next = change === 0
-        ? entries.value.filter((item) => item.machineId !== id)
-        : entries.value.map((item) => item.machineId === id
-            ? { ...item, shifts: Math.max(1, item.shifts + change) }
-            : item);
-
-    try {
-        update(next);
-    } catch {
-        status.value = "Не удалось сохранить изменения сметы в браузере.";
-        return;
-    }
-
-    status.value = "Итог сметы с НДС: " + formatRubles(estimate.value.total);
-
-    if (change === 0) {
-        await nextTick();
-        const target = removeButtons.get(next[0]?.machineId) ?? catalogLink.value;
-        target.focus();
-    } else if (change < 0 && entry.shifts === 2) {
-        await nextTick();
-        increaseButtons.get(id)?.focus();
-    }
-}
-
 onMounted(async () => {
     try {
         orders.value = (await getOrders()).slice().reverse();
@@ -95,18 +49,16 @@ onMounted(async () => {
                             <td class="data-table__cell">
                                 <div class="rental-shifts">
                                     <button type="button" class="button button_secondary" :disabled="line.shifts === 1"
-                                        :aria-label="'Уменьшить число смен: ' + line.name" @click="changeShifts(line.machineId, -1)">−</button>
+                                        :aria-label="'Уменьшить число смен: ' + line.name" @click="emit('update-shifts', line.machineId, line.shifts - 1)">−</button>
                                     <span>{{ line.shifts }}</span>
                                     <button type="button" class="button button_secondary"
-                                        :ref="(element) => registerButton(increaseButtons, line.machineId, element)"
-                                        :aria-label="'Увеличить число смен: ' + line.name" @click="changeShifts(line.machineId, 1)">+</button>
+                                        :aria-label="'Увеличить число смен: ' + line.name" @click="emit('update-shifts', line.machineId, line.shifts + 1)">+</button>
                                 </div>
                             </td>
                             <td class="data-table__cell data-table__cell_numeric">{{ formatNumber(line.amount) }}</td>
                             <td class="data-table__cell">
                                 <button type="button" class="button button_secondary"
-                                    :ref="(element) => registerButton(removeButtons, line.machineId, element)"
-                                    :aria-label="'Удалить из сметы: ' + line.name" @click="changeShifts(line.machineId, 0)">Удалить</button>
+                                    :aria-label="'Удалить из сметы: ' + line.name" @click="emit('remove', line.machineId)">Удалить</button>
                             </td>
                         </tr>
                     </tbody>
@@ -127,9 +79,9 @@ onMounted(async () => {
                 </table>
             </div>
 
-            <p id="estimate-status" role="status">{{ status }}</p>
+            <p id="estimate-status" role="status">Позиций в смете: {{ estimate.lines.length }}. Итого с НДС: {{ formatRubles(estimate.total) }}</p>
             <a v-if="estimate.lines.length" class="button button_primary machine-card__button" href="checkout.html">Перейти к оформлению заказа</a>
-            <a ref="catalogLink" class="button button_secondary machine-card__button" href="catalog.html">Выбрать технику в каталоге</a>
+            <a class="button button_secondary machine-card__button" href="catalog.html">Выбрать технику в каталоге</a>
         </section>
 
         <section class="section page__section" aria-labelledby="contracts-title">

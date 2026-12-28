@@ -1,5 +1,10 @@
 <script setup>
+import { ref } from "vue";
+import { formatRubles } from "../estimate.js";
+
+const showEstimate = ref(false);
 defineProps({
+    estimate: { type: Object, required: true },
     currentPage: { type: String, required: true }
 });
 
@@ -25,12 +30,33 @@ const links = [
                     </li>
                 </ul>
             </nav>
+            <button class="summary" :aria-expanded="showEstimate" @click="showEstimate = !showEstimate">
+                {{ showEstimate ? "Скрыть смету" : "Показать смету" }} ({{ estimate.lines.length }})
+                · {{ formatRubles(estimate.total) }} с НДС
+            </button>
+            <div v-show="showEstimate">
+                <p v-if="!estimate.lines.length">Смета пуста</p>
+                <p v-for="line in estimate.lines" :key="line.machineId">
+                    {{ line.name }} · смен: {{ line.shifts }} · {{ formatRubles(line.amount) }} без НДС
+                </p>
+                <a class="button button_primary" href="collection.html">Открыть смету</a>
+            </div>
         </div>
     </header>
 </template>
 
 <style lang="scss" scoped>
 @use "../assets/scss/variables" as *;
+
+.summary {
+  background: none;
+  border: none;
+  padding: 12px 0 0;
+  font: inherit;
+  color: $color-primary;
+  cursor: pointer;
+  text-decoration: underline;
+}
 
 .header {
   background-color: $color-dark;

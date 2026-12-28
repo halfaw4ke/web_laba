@@ -18,11 +18,11 @@ const props = defineProps({
     specs: { type: Array, required: true },
     illustrativeImage: { type: Boolean, default: false },
     available: { type: Boolean, default: true },
-    selected: { type: Boolean, default: false },
+    shifts: { type: Number, default: 0 },
     detailed: { type: Boolean, default: false }
 });
 
-const emit = defineEmits(["select"]);
+const emit = defineEmits(["add-to-estimate", "update-shifts"]);
 const name = computed(() => props.type + " " + props.brand);
 const size = computed(() => props.dimensions.map(formatNumber).join(" × ") + " мм");
 const extraSpecs = computed(() => props.specs.map((text) => {
@@ -43,7 +43,6 @@ const extraSpecs = computed(() => props.specs.map((text) => {
                 height="320"
                 loading="lazy"
             >
-            <figcaption v-if="illustrativeImage" class="machine-card__caption">Иллюстрация типа техники</figcaption>
             <span v-if="detailed" class="machine-card__dimensions-badge">Габариты: {{ size }}</span>
         </figure>
         <BaseBadge :variant="withOperator ? 'crew' : 'neutral'">
@@ -69,8 +68,16 @@ const extraSpecs = computed(() => props.specs.map((text) => {
         <p class="machine-card__price">Стоимость смены: {{ formatNumber(shiftPrice) }} руб.</p>
         <div v-if="!detailed" class="machine-card__actions">
             <a class="button button_primary machine-card__button" :href="'detail.html?id=' + id" :aria-label="'Подробнее о модели: ' + name">Подробнее о модели</a>
-            <button class="button button_secondary machine-card__button" type="button" :disabled="!available || selected" @click="emit('select')">
-                {{ !available ? "Недоступна" : selected ? "В смете" : "Выбрать смену" }}
+            <div v-if="shifts" class="rental-shifts">
+                <button class="button button_secondary" :disabled="shifts === 1" aria-label="Уменьшить число смен"
+                    @click="emit('update-shifts', id, shifts - 1)">−</button>
+                <span>В смете, смен: {{ shifts }}</span>
+                <button class="button button_secondary" aria-label="Увеличить число смен"
+                    @click="emit('update-shifts', id, shifts + 1)">+</button>
+            </div>
+            <button v-else class="button button_secondary machine-card__button" :disabled="!available"
+                @click="emit('add-to-estimate', id)">
+                {{ !available ? "Недоступна" : "Добавить в смету" }}
             </button>
         </div>
     </article>
