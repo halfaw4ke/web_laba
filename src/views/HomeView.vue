@@ -1,13 +1,37 @@
+<script setup>
+import { useCatalogStore } from "../stores/catalog.js";
+import { useRoute } from "vue-router";
+import { formatRubles } from "../estimate.js";
+
+const route = useRoute();
+const catalog = useCatalogStore();
+const popular = catalog.machines.filter(item => ["1", "2", "4"].includes(item.id));
+</script>
+
 <template>
     <main class="page__main page__main_split" id="main-content" tabindex="-1">
         <div class="page__content">
+            <p v-if="route.query.order" class="info-box page__section" role="status">
+                Договор утверждён. Заявка № {{ route.query.order }} сохранена.
+                <RouterLink to="/collection">Посмотреть заявки</RouterLink>
+            </p>
             <section class="hero page__section">
                 <h2 class="hero__title">Надежная строительная спецтехника в аренду на любой срок</h2>
-                <p class="hero__text">Сервис <strong>«СпецТехАренда»</strong> предоставляет юридическим лицам и подрядным организациям современную строительную спецтехнику на выгодных условиях. В нашем автопарке представлено более 40 единиц исправной техники ведущих мировых и отечественных производителей.</p>
-                <a class="button button_primary hero__button" href="catalog.html">Перейти в каталог техники</a>
-                <a class="button button_secondary hero__button" href="checkout.html">Оставить заявку на подачу</a>
+                <p class="hero__text">Сервис <strong>«СпецТехАренда»</strong> предоставляет юридическим лицам и подрядным организациям современную строительную спецтехнику на выгодных условиях. Выберите модель и рассчитайте стоимость аренды с НДС.</p>
+                <RouterLink class="button button_primary hero__button" to="/catalog">Перейти в каталог техники</RouterLink>
+                <RouterLink class="button button_secondary hero__button" to="/checkout">Оставить заявку на подачу</RouterLink>
             </section>
 
+            <section class="section page__section">
+                <h2 class="section__title">Популярная техника</h2>
+                <div class="popular">
+                    <RouterLink v-for="item in popular" :key="item.id" :to="{ name: 'detail', params: { id: item.id } }">
+                        <img :src="item.imageUrl" alt="">
+                        <strong>{{ item.type }} {{ item.brand }}</strong>
+                        <span>{{ formatRubles(item.shiftPrice) }} за смену</span>
+                    </RouterLink>
+                </div>
+            </section>
             <section class="section page__section">
                 <h2 class="section__title">Основные направления работы</h2>
                 <article class="info-box section__item">
@@ -35,3 +59,19 @@
         </aside>
     </main>
 </template>
+
+<style scoped>
+.popular {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 20px;
+}
+.popular img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+}
+.popular span {
+    display: block;
+}
+</style>

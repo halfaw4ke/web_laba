@@ -1,6 +1,7 @@
 [
   {
     "id": "1",
+    "busyDays": [0, 3],
     "type": "Экскаватор",
     "brand": "Komatsu PC200-8",
     "shiftPrice": 18000,
@@ -45,6 +46,7 @@
   },
   {
     "id": "2",
+    "busyDays": [2, 5],
     "type": "Автокран",
     "brand": "Ивановец КС-45717К-1",
     "shiftPrice": 16500,
@@ -66,6 +68,7 @@
   },
   {
     "id": "3",
+    "busyDays": [1, 4],
     "type": "Бульдозер",
     "brand": "ЧТЗ Б10М",
     "shiftPrice": 19000,
@@ -88,6 +91,7 @@
   },
   {
     "id": "4",
+    "busyDays": [4, 6],
     "type": "Экскаватор-погрузчик",
     "brand": "JCB 3CX Super",
     "shiftPrice": 14000,
@@ -109,6 +113,7 @@
   },
   {
     "id": "5",
+    "busyDays": [2, 3],
     "type": "Экскаватор",
     "brand": "Hitachi ZX210LC-5G",
     "shiftPrice": 21000,
@@ -131,6 +136,7 @@
   },
   {
     "id": "6",
+    "busyDays": [0, 3],
     "type": "Экскаватор",
     "brand": "CAT 320",
     "shiftPrice": 24000,
@@ -153,6 +159,7 @@
   },
   {
     "id": "7",
+    "busyDays": [2, 5],
     "type": "Экскаватор",
     "brand": "Doosan DX300LCA",
     "shiftPrice": 27000,
@@ -175,6 +182,7 @@
   },
   {
     "id": "8",
+    "busyDays": [1, 4],
     "type": "Экскаватор",
     "brand": "Hyundai R180LC-9S",
     "shiftPrice": 16000,
@@ -197,6 +205,7 @@
   },
   {
     "id": "9",
+    "busyDays": [4, 6],
     "type": "Экскаватор",
     "brand": "Volvo EC250DL",
     "shiftPrice": 26000,
@@ -219,6 +228,7 @@
   },
   {
     "id": "10",
+    "busyDays": [2, 3],
     "type": "Автокран",
     "brand": "Галичанин КС-55713-5",
     "shiftPrice": 21000,
@@ -240,6 +250,7 @@
   },
   {
     "id": "11",
+    "busyDays": [0, 3],
     "type": "Автокран",
     "brand": "Клинцы КС-55713-1К-4",
     "shiftPrice": 22000,
@@ -261,6 +272,7 @@
   },
   {
     "id": "12",
+    "busyDays": [2, 5],
     "type": "Автокран",
     "brand": "SANY STC500",
     "shiftPrice": 36000,
@@ -282,6 +294,7 @@
   },
   {
     "id": "13",
+    "busyDays": [1, 4],
     "type": "Бульдозер",
     "brand": "Shantui SD16",
     "shiftPrice": 20000,
@@ -304,6 +317,7 @@
   },
   {
     "id": "14",
+    "busyDays": [4, 6],
     "type": "Бульдозер",
     "brand": "Komatsu D65EX-16",
     "shiftPrice": 28000,
@@ -326,6 +340,7 @@
   },
   {
     "id": "15",
+    "busyDays": [2, 3],
     "type": "Экскаватор-погрузчик",
     "brand": "CASE 580 Super N",
     "shiftPrice": 15500,

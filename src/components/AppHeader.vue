@@ -2,18 +2,18 @@
 import { ref } from "vue";
 import { formatRubles } from "../estimate.js";
 
+import { storeToRefs } from "pinia";
+import { useEstimateStore } from "../stores/collection.js";
+
+const estimate = useEstimateStore();
+const { count, total } = storeToRefs(estimate);
 const showEstimate = ref(false);
-defineProps({
-    estimate: { type: Object, required: true },
-    currentPage: { type: String, required: true }
-});
 
 const links = [
-    { href: "index.html", label: "Главная" },
-    { href: "catalog.html", label: "Каталог техники" },
-    { href: "detail.html", label: "Детальный обзор" },
-    { href: "collection.html", label: "Смета аренды" },
-    { href: "checkout.html", label: "Оформить заказ" }
+    { to: "/", label: "Главная" },
+    { to: "/catalog", label: "Каталог техники" },
+    { to: "/collection", label: "Смета аренды" },
+    { to: "/checkout", label: "Оформить заказ" }
 ];
 </script>
 
@@ -24,22 +24,22 @@ const links = [
             <p class="header__subtitle">Аренда тяжелой землеройной, грузоподъемной и дорожной техники для строительных объектов</p>
             <nav class="nav" aria-label="Основная навигация">
                 <ul class="nav__list">
-                    <li v-for="link in links" :key="link.href" class="nav__item">
-                        <a class="nav__link" :class="{ nav__link_active: link.href === currentPage }"
-                            :aria-current="link.href === currentPage ? 'page' : undefined" :href="link.href">{{ link.label }}</a>
+                    <li v-for="link in links" :key="link.to" class="nav__item">
+                        <RouterLink class="nav__link" :to="link.to" exact-active-class="nav__link_active"
+                            @click="showEstimate = false">{{ link.label }}</RouterLink>
                     </li>
                 </ul>
             </nav>
             <button class="summary" :aria-expanded="showEstimate" @click="showEstimate = !showEstimate">
-                {{ showEstimate ? "Скрыть смету" : "Показать смету" }} ({{ estimate.lines.length }})
-                · {{ formatRubles(estimate.total) }} с НДС
+                {{ showEstimate ? "Скрыть смету" : "Показать смету" }} ({{ count }})
+                · {{ formatRubles(total) }} с НДС
             </button>
             <div v-show="showEstimate">
-                <p v-if="!estimate.lines.length">Смета пуста</p>
+                <p v-if="!count">Смета пуста</p>
                 <p v-for="line in estimate.lines" :key="line.machineId">
-                    {{ line.name }} · смен: {{ line.shifts }} · {{ formatRubles(line.amount) }} без НДС
+                    {{ line.name }} · ед.: {{ line.units }} · смен: {{ line.shifts }} · {{ formatRubles(line.amount) }} без НДС
                 </p>
-                <a class="button button_primary" href="collection.html">Открыть смету</a>
+                <RouterLink class="button button_primary" to="/collection" @click="showEstimate = false">Открыть смету</RouterLink>
             </div>
         </div>
     </header>

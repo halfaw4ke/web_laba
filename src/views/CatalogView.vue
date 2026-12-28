@@ -4,11 +4,13 @@ import ItemList from "../components/ItemList.vue";
 import FilterBar from "../components/FilterBar.vue";
 import PageSection from "../components/PageSection.vue";
 
-const props = defineProps({
-    machines: Array,
-    entries: Array
-});
-const emit = defineEmits(["add-to-estimate", "update-shifts"]);
+import { storeToRefs } from "pinia";
+import { useCatalogStore } from "../stores/catalog.js";
+import { useEstimateStore } from "../stores/collection.js";
+
+const { machines } = storeToRefs(useCatalogStore());
+const estimate = useEstimateStore();
+const { entries } = storeToRefs(estimate);
 
 const defaults = { search: "", capacity: "", operator: false, sort: "" };
 const filters = reactive({ ...defaults });
@@ -19,7 +21,7 @@ function resetFilters() {
 
 const filteredAndSortedItems = computed(() => {
     const query = filters.search.toLowerCase();
-    const result = props.machines.filter(machine => {
+    const result = machines.value.filter(machine => {
         const name = machine.type + " " + machine.brand;
         return name.toLowerCase().includes(query)
             && machine.capacityTons >= filters.capacity
@@ -45,10 +47,10 @@ const filteredAndSortedItems = computed(() => {
                 v-model:operator="filters.operator" v-model:sort="filters.sort" @reset="resetFilters" />
             <p role="status">Найдено моделей: {{ filteredAndSortedItems.length }} из {{ machines.length }}</p>
             <ItemList :items="filteredAndSortedItems" :entries="entries" @reset="resetFilters"
-                @add-to-estimate="emit('add-to-estimate', $event)"
-                @update-shifts="(id, shifts) => emit('update-shifts', id, shifts)" />
+                @add-to-estimate="estimate.addMachine($event)"
+                @update-shifts="estimate.setShifts" />
             <template #footer>
-                <a class="button button_primary" href="collection.html">Смета аренды ({{ entries.length }})</a>
+                <RouterLink class="button button_primary" to="/collection">Смета аренды ({{ entries.length }})</RouterLink>
             </template>
         </PageSection>
     </main>
