@@ -289,6 +289,11 @@ body {
   aspect-ratio: 7/4;
   object-fit: cover;
 }
+.machine-card__caption {
+  padding: 8px;
+  color: #486581;
+  font-size: 14px;
+}
 .machine-card__dimensions-badge {
   position: absolute;
   bottom: 12px;
@@ -393,6 +398,10 @@ body {
   font-size: 20px;
 }
 
+.detail-view > .machine-card .machine-card__media {
+  align-self: flex-start;
+  margin: 0;
+}
 .detail-view__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

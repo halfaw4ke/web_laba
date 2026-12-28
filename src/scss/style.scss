@@ -326,6 +326,12 @@ body {
     object-fit: cover;
   }
 
+  &__caption {
+    padding: $spacing-xs;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+
   &__dimensions-badge {
     position: absolute;
     bottom: 12px;
@@ -448,6 +454,11 @@ body {
 }
 
 .detail-view {
+  > .machine-card .machine-card__media {
+    align-self: flex-start;
+    margin: 0;
+  }
+
   &__layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
