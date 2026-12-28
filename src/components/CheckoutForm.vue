@@ -1,8 +1,9 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
-import { createOrder } from "../api.js";
+import { useEstimateStore } from "../stores/collection.js";
 
-const props = defineProps({ estimate: Object });
+const estimate = useEstimateStore();
+const emit = defineEmits(["approved"]);
 const initial = {
     org_name: "", org_inn: "", legal_address: "", contact_phone: "",
     contact_email: "", delivery_date: "", payment_method: "",
@@ -42,20 +43,14 @@ function resetForm() {
 async function submitOrder() {
     submitted.value = true;
     message.value = "";
-    if (Object.keys(errors.value).length || submitting.value || !props.estimate.lines.length) return;
+    if (Object.keys(errors.value).length || submitting.value || !estimate.count) return;
 
     submitting.value = true;
     requestState.value = "loading";
     message.value = "Отправляем заявку…";
     try {
-        const saved = await createOrder({
-            createdAt: new Date().toISOString(),
-            requisites: { ...form },
-            ...props.estimate
-        });
-        resetForm();
-        requestState.value = "";
-        message.value = "Заявка № " + saved.id + " сохранена. Она доступна на странице сметы.";
+        const id = await estimate.submitOrder({ ...form });
+        emit("approved", id);
     } catch (error) {
         requestState.value = "error";
         message.value = error.message;
@@ -142,11 +137,11 @@ async function submitOrder() {
                 <input class="order-form__checkbox" type="checkbox" id="terms-agree" name="terms_agree" v-model="form.terms_agree" required>
                 <label class="order-form__label_inline" for="terms-agree">Подтверждаю достоверность реквизитов и согласен с условиями договора аренды спецтехники</label>
             </div>
-                <small v-if="(submitted || form.terms_agree) && errors.terms_agree">{{ errors.terms_agree }}</small>
+            <small v-if="(submitted || form.terms_agree) && errors.terms_agree">{{ errors.terms_agree }}</small>
         </fieldset>
 
         <div class="order-form__actions">
-            <button class="button button_primary order-form__button" type="submit" :disabled="submitting || !estimate.lines.length">Отправить заявку</button>
+            <button class="button button_primary order-form__button" type="submit" :disabled="submitting || !estimate.count">Утвердить договор и отправить заявку</button>
             <button class="button button_secondary order-form__button" type="button" @click="resetForm" :disabled="submitting">Очистить форму</button>
         </div>
         <p v-if="message" class="request-status" id="order-status" :data-state="requestState" role="status">{{ message }}</p>

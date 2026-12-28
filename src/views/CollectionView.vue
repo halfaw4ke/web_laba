@@ -5,10 +5,11 @@ import { formatRubles } from "../estimate.js";
 import { formatNumber } from "../format.js";
 
 
-defineProps({
-    estimate: { type: Object, required: true }
-});
-const emit = defineEmits(["update-shifts", "remove"]);
+import { storeToRefs } from "pinia";
+import { useCollectionStore } from "../stores/collection.js";
+
+const estimate = useCollectionStore();
+const { lines, count } = storeToRefs(estimate);
 const orders = ref([]);
 const ordersState = ref("loading");
 const ordersMessage = ref("Загружаем заявки…");
@@ -29,7 +30,7 @@ onMounted(async () => {
         <section class="section page__section">
             <h2 class="section__title" id="estimate-title">Смета аренды заказанной спецтехники</h2>
             <p class="section__subtitle">Измените количество смен для каждой машины. Стоимость аренды рассчитывается с учётом НДС 20%.</p>
-            <p v-if="!estimate.lines.length">Смета пуста. Выберите технику в каталоге.</p>
+            <p v-if="!count">Смета пуста. Выберите технику в каталоге.</p>
 
             <div v-else class="table-scroll" role="region" aria-labelledby="estimate-title" tabindex="0">
                 <table class="data-table">
@@ -43,22 +44,22 @@ onMounted(async () => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="line in estimate.lines" :key="line.machineId" class="data-table__row">
-                            <td class="data-table__cell">{{ line.name }}</td>
+                        <tr v-for="line in lines" :key="line.machineId" class="data-table__row">
+                            <td class="data-table__cell">{{ line.name }} ({{ line.units }} ед.)</td>
                             <td class="data-table__cell data-table__cell_numeric">{{ formatNumber(line.shiftPrice) }}</td>
                             <td class="data-table__cell">
                                 <div class="rental-shifts">
                                     <button type="button" class="button button_secondary" :disabled="line.shifts === 1"
-                                        :aria-label="'Уменьшить число смен: ' + line.name" @click="emit('update-shifts', line.machineId, line.shifts - 1)">−</button>
+                                        :aria-label="'Уменьшить число смен: ' + line.name" @click="estimate.setShifts(line.machineId, line.shifts - 1)">−</button>
                                     <span>{{ line.shifts }}</span>
                                     <button type="button" class="button button_secondary"
-                                        :aria-label="'Увеличить число смен: ' + line.name" @click="emit('update-shifts', line.machineId, line.shifts + 1)">+</button>
+                                        :aria-label="'Увеличить число смен: ' + line.name" @click="estimate.setShifts(line.machineId, line.shifts + 1)">+</button>
                                 </div>
                             </td>
                             <td class="data-table__cell data-table__cell_numeric">{{ formatNumber(line.amount) }}</td>
                             <td class="data-table__cell">
                                 <button type="button" class="button button_secondary"
-                                    :aria-label="'Удалить из сметы: ' + line.name" @click="emit('remove', line.machineId)">Удалить</button>
+                                    :aria-label="'Удалить из сметы: ' + line.name" @click="estimate.removeMachine(line.machineId)">Удалить</button>
                             </td>
                         </tr>
                     </tbody>
@@ -79,9 +80,10 @@ onMounted(async () => {
                 </table>
             </div>
 
-            <p id="estimate-status" role="status">Позиций в смете: {{ estimate.lines.length }}. Итого с НДС: {{ formatRubles(estimate.total) }}</p>
-            <a v-if="estimate.lines.length" class="button button_primary machine-card__button" href="checkout.html">Перейти к оформлению заказа</a>
-            <a class="button button_secondary machine-card__button" href="catalog.html">Выбрать технику в каталоге</a>
+            <p id="estimate-status" role="status">Позиций в смете: {{ count }}. Итого с НДС: {{ formatRubles(estimate.total) }}</p>
+            <button v-if="count" class="button button_secondary machine-card__button" @click="estimate.clear">Очистить смету</button>
+            <RouterLink v-if="count" class="button button_primary machine-card__button" to="/checkout">Перейти к оформлению заказа</RouterLink>
+            <RouterLink class="button button_secondary machine-card__button" to="/catalog">Выбрать технику в каталоге</RouterLink>
         </section>
 
         <section class="section page__section" aria-labelledby="contracts-title">
@@ -91,7 +93,7 @@ onMounted(async () => {
             <ul v-else class="contracts">
                 <li v-for="order in orders" :key="order.id">
                     <strong>Заявка № {{ order.id }} · ИНН {{ order.requisites.org_inn }}</strong>
-                    <p>Подача: {{ order.requisites.delivery_date.split("-").reverse().join(".") }}. Техника: {{ order.lines.map((line) => line.name + " × " + line.shifts).join(", ") }}.</p>
+                    <p>Подача: {{ order.requisites.delivery_date.split("-").reverse().join(".") }}. Техника: {{ order.lines.map((line) => line.name + " · ед. " + line.units + " · смен " + line.shifts).join(", ") }}.</p>
                     <p>Сумма с НДС: {{ formatRubles(order.total) }}</p>
                 </li>
             </ul>

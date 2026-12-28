@@ -43,6 +43,7 @@ const extraSpecs = computed(() => props.specs.map((text) => {
                 height="320"
                 loading="lazy"
             >
+            <figcaption v-if="illustrativeImage" class="machine-card__caption">Иллюстрация типа техники</figcaption>
             <span v-if="detailed" class="machine-card__dimensions-badge">Габариты: {{ size }}</span>
         </figure>
         <BaseBadge :variant="withOperator ? 'crew' : 'neutral'">
@@ -67,7 +68,7 @@ const extraSpecs = computed(() => props.specs.map((text) => {
         <p class="machine-card__description">{{ available ? "Доступна для аренды" : "Временно недоступна" }}</p>
         <p class="machine-card__price">Стоимость смены: {{ formatNumber(shiftPrice) }} руб.</p>
         <div v-if="!detailed" class="machine-card__actions">
-            <a class="button button_primary machine-card__button" :href="'detail.html?id=' + id" :aria-label="'Подробнее о модели: ' + name">Подробнее о модели</a>
+            <RouterLink class="button button_primary machine-card__button" :to="{ name: 'detail', params: { id } }" :aria-label="'Подробнее о модели: ' + name">Подробнее о модели</RouterLink>
             <div v-if="shifts" class="rental-shifts">
                 <button class="button button_secondary" :disabled="shifts === 1" aria-label="Уменьшить число смен"
                     @click="emit('update-shifts', id, shifts - 1)">−</button>
