@@ -1,6 +1,5 @@
-// Цветовая палитра (промышленный строительный стиль)
 $color-primary: #e67e22;
-$color-primary-hover: #d35400;
+$color-primary-hover: #a84400;
 $color-dark: #1f2933;
 $color-dark-secondary: #323f4b;
 $color-bg-page: #f5f7fa;
@@ -12,7 +11,6 @@ $color-text-light: #ffffff;
 $color-border: #cbd2d9;
 $color-overlay-dark: rgba(16, 42, 67, 0.82);
 
-// Типографика
 $font-family-base: 'Segoe UI', Roboto, Arial, sans-serif;
 $font-size-base: 16px;
 $font-size-sm: 14px;
@@ -22,8 +20,7 @@ $font-size-h2: 24px;
 $font-size-h3: 19px;
 $line-height-base: 1.6;
 
-// Отступы и размеры
-$container-max-width: 1040px;
+$container-max-width: 88rem;
 $spacing-xs: 8px;
 $spacing-sm: 12px;
 $spacing-md: 20px;
