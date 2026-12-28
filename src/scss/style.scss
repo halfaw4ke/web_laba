@@ -771,3 +771,39 @@ body {
 #order-status:empty {
   margin: 0;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+.request-status[data-state="loading"] {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &::before {
+    content: "";
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: loading-spin 0.8s linear infinite;
+  }
+}
+
+.request-status[data-state="error"] {
+  color: #a11d18;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .request-status[data-state="loading"]::before {
+    animation: none;
+  }
+}

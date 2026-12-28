@@ -4,10 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог спецтехники — «СпецТехАренда»</title>
-    <link rel="stylesheet" href="src/css/style.css">
-    <script src="js/machines.js" defer></script>
-    <script src="js/main.js" defer></script>
-    <script src="js/rental.js" defer></script>
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body class="page">
     <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -33,6 +30,7 @@
             <p class="section__subtitle">Выберите модель для просмотра характеристик и стоимости смены.</p>
 
             <p><a class="button button_primary" href="collection.html">Смета аренды <span id="estimate-count"></span></a></p>
+            <p class="request-status" id="catalog-request" role="status" hidden></p>
             <p id="catalog-status" role="status"></p>
             <div class="catalog-grid" id="catalog-container"></div>
             <noscript><p>Включите JavaScript, чтобы увидеть каталог техники.</p></noscript>

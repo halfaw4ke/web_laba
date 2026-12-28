@@ -1,12 +1,10 @@
-"use strict";
-
 const numberFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 
-function formatNumber(value) {
+export function formatNumber(value) {
     return numberFormat.format(value);
 }
 
-function makeElement(tag, className = "", text = "") {
+export function makeElement(tag, className = "", text = "") {
     const element = document.createElement(tag);
     if (className) {
         element.className = className;
@@ -15,7 +13,7 @@ function makeElement(tag, className = "", text = "") {
     return element;
 }
 
-class Machine {
+export class Machine {
     constructor(data) {
         this.id = data.id;
         this.type = data.type;
@@ -57,6 +55,9 @@ class Machine {
         const specHeading = isDetail ? "h3" : "h4";
         const dimensions = makeElement("div");
         const size = this.dimensions.map(formatNumber).join(" × ");
+        if (isDetail) {
+            media.append(makeElement("div", "machine-card__dimensions-badge", "Габариты: " + size + " мм"));
+        }
         dimensions.append(
             makeElement(specHeading, "machine-card__spec-title", "Габариты"),
             makeElement("p", "", "Д × Ш × В"),
@@ -95,7 +96,7 @@ class Machine {
     }
 }
 
-function printMachineAnalytics(data) {
+export function printMachineAnalytics(data) {
     const excavators = data.filter((machine) => machine.type === "Экскаватор");
     const totalShiftPrice = excavators.reduce((total, machine) => total + machine.shiftPrice, 0);
     const averagePrice = excavators.length ? totalShiftPrice / excavators.length : null;
@@ -118,27 +119,58 @@ function printMachineAnalytics(data) {
     );
 }
 
-function renderSelectedMachine() {
-    const detail = document.querySelector(".detail-view");
-    if (!detail) {
-        return;
-    }
 
-    const id = new URLSearchParams(window.location.search).get("id");
-    if (id === null || id === "1") {
-        return;
-    }
-
-    const data = machines.find((machine) => String(machine.id) === id);
-    const backLink = detail.querySelector(".detail-view__back-link");
-    if (!data) {
-        detail.replaceChildren(backLink, makeElement("h2", "section__title", "Модель не найдена"));
-        return;
-    }
-
-    const machine = new Machine(data);
-    document.title = `${machine.name} — «СпецТехАренда»`;
-    detail.replaceChildren(backLink, machine.render({ heading: "h2", isDetail: true }));
+export function showStatus(element, message, state = "") {
+    element.textContent = message;
+    element.dataset.state = state;
+    element.hidden = message === "";
 }
 
-renderSelectedMachine();
+export function showRequestError(element, error) {
+    console.error(error);
+    showStatus(element, error.message, "error");
+}
+
+export function renderMachineDetail(container, data) {
+    const machine = new Machine(data);
+    const content = container.querySelector(".detail-view__content");
+    content.append(machine.render({ heading: "h2", isDetail: true }));
+
+    if (data.details) {
+        const details = makeElement("section", "detail-view__block");
+        const scheme = makeElement("figure", "machine-card__media");
+        const image = makeElement("img", "machine-card__image");
+        image.src = data.details.scheme;
+        image.alt = `Рабочая зона модели ${machine.brand}`;
+        scheme.append(image, makeElement("figcaption", "machine-card__caption", data.details.schemeCaption));
+
+        const specs = makeElement("dl");
+        for (const [name, value] of data.details.specs) {
+            specs.append(makeElement("dt", "", name), makeElement("dd", "", value));
+        }
+        details.append(
+            makeElement("h3", "detail-view__subtitle", "Рабочая зона и дополнительные характеристики"),
+            scheme,
+            ...data.details.description.map((text) => makeElement("p", "detail-view__text", text)),
+            specs
+        );
+        content.append(details);
+    }
+
+    const units = container.querySelector("#calc-units");
+    const shifts = container.querySelector("#calc-shifts");
+    const total = container.querySelector(".rental-calculator__total-value");
+
+    function updateTotal() {
+        const amount = units.valueAsNumber * shifts.valueAsNumber * machine.shiftPrice * 1.2;
+        total.textContent = units.validity.valid && shifts.validity.valid && Number.isFinite(amount)
+            ? `${formatNumber(amount)} руб.`
+            : "Укажите количество техники и смен";
+    }
+
+    units.addEventListener("input", updateTotal);
+    shifts.addEventListener("input", updateTotal);
+    updateTotal();
+    document.title = `${machine.name} — «СпецТехАренда»`;
+    container.hidden = false;
+}

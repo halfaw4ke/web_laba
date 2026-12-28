@@ -1,58 +1,17 @@
-"use strict";
+import { createOrder } from "./api.js";
+import { calculateEstimate, formatRubles, loadEstimate, saveEstimate } from "./estimate.js";
+import { Machine, formatNumber, makeElement, printMachineAnalytics, showStatus, showRequestError } from "./ui.js";
 
-const estimateKey = "specteh.estimate";
-const contractsKey = "specteh.contracts";
-
-function loadList(key) {
-    try {
-        const value = JSON.parse(localStorage.getItem(key));
-        return Array.isArray(value) ? value : [];
-    } catch {
-        return [];
-    }
-}
-
-function saveList(key, entries) {
-    localStorage.setItem(key, JSON.stringify(entries));
-}
-
-function loadEstimate() {
-    return loadList(estimateKey).filter((item) =>
-        item && machines.some((machine) => machine.id === item.machineId && machine.available) &&
-        Number.isSafeInteger(item.shifts) && item.shifts > 0
-    );
-}
-
-function calculateEstimate(estimate) {
-    const lines = estimate.map(({ machineId, shifts }) => {
-        const machine = machines.find((item) => item.id === machineId);
-        return {
-            machineId,
-            name: `${machine.type} ${machine.brand}`,
-            shiftPrice: machine.shiftPrice,
-            shifts,
-            amount: machine.shiftPrice * shifts
-        };
-    });
-    const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
-    const vat = subtotal * 0.2;
-    return { lines, subtotal, vat, total: subtotal + vat };
-}
-
-function formatRubles(value) {
-    return `${formatNumber(value)} руб.`;
-}
-
-function setupCatalog(container) {
+export function setupCatalog(container, machines) {
     const status = document.querySelector("#catalog-status");
     const count = document.querySelector("#estimate-count");
 
     function updateSelection() {
-        const estimate = loadEstimate();
+        const estimate = loadEstimate(machines);
         count.textContent = `(${estimate.length})`;
 
         for (const card of container.children) {
-            const machine = machines.find((item) => item.id === Number(card.dataset.id));
+            const machine = machines.find((item) => item.id === card.dataset.id);
             const button = card.querySelector('[data-action="select-shift"]');
             const selected = estimate.some((item) => item.machineId === machine.id);
             button.disabled = !machine.available || selected;
@@ -69,15 +28,15 @@ function setupCatalog(container) {
             return;
         }
 
-        const machineId = Number(button.closest("[data-id]").dataset.id);
-        const estimate = loadEstimate();
+        const machineId = button.closest("[data-id]").dataset.id;
+        const estimate = loadEstimate(machines);
         if (estimate.some((item) => item.machineId === machineId)) {
             updateSelection();
             return;
         }
 
         try {
-            saveList(estimateKey, [...estimate, { machineId, shifts: 1 }]);
+            saveEstimate([...estimate, { machineId, shifts: 1 }]);
         } catch {
             status.textContent = "Не удалось сохранить смету в браузере.";
             return;
@@ -130,17 +89,16 @@ function renderEstimateRow(line) {
     return row;
 }
 
-function renderContracts() {
+export function renderOrders(orders) {
     const list = document.querySelector("#contracts-list");
-    const contracts = loadList(contractsKey);
-    document.querySelector("#contracts-empty").hidden = contracts.length > 0;
+    document.querySelector("#contracts-empty").hidden = orders.length > 0;
 
-    list.replaceChildren(...contracts.slice().reverse().map((contract) => {
+    list.replaceChildren(...orders.slice().reverse().map((contract) => {
         const item = makeElement("li");
         const date = contract.requisites.delivery_date.split("-").reverse().join(".");
         const lines = contract.lines.map((line) => `${line.name} × ${line.shifts}`);
         item.append(
-            makeElement("strong", "", `Акт № ${contract.number} · ИНН ${contract.requisites.org_inn}`),
+            makeElement("strong", "", `Заявка № ${contract.id} · ИНН ${contract.requisites.org_inn}`),
             makeElement("p", "", `Подача: ${date}. Техника: ${lines.join("; ")}.`),
             makeElement("p", "", `Сумма с НДС: ${formatRubles(contract.total)}`)
         );
@@ -148,14 +106,14 @@ function renderContracts() {
     }));
 }
 
-function setupEstimate(container) {
+export function setupEstimate(container, machines) {
     const table = document.querySelector("#estimate-table");
     const checkout = document.querySelector("#estimate-checkout");
     const empty = document.querySelector("#estimate-empty");
     const status = document.querySelector("#estimate-status");
 
     function renderEstimate() {
-        const { lines, subtotal, vat, total } = calculateEstimate(loadEstimate());
+        const { lines, subtotal, vat, total } = calculateEstimate(loadEstimate(machines), machines);
         const isEmpty = lines.length === 0;
         container.replaceChildren(...lines.map(renderEstimateRow));
         table.hidden = isEmpty;
@@ -173,8 +131,8 @@ function setupEstimate(container) {
             return;
         }
 
-        const machineId = Number(button.closest("[data-id]").dataset.id);
-        const estimate = loadEstimate();
+        const machineId = button.closest("[data-id]").dataset.id;
+        const estimate = loadEstimate(machines);
         const index = estimate.findIndex((item) => item.machineId === machineId);
         if (index === -1) {
             renderEstimate();
@@ -190,7 +148,7 @@ function setupEstimate(container) {
         }
 
         try {
-            saveList(estimateKey, estimate);
+            saveEstimate(estimate);
         } catch {
             status.textContent = "Не удалось сохранить изменения сметы в браузере.";
             return;
@@ -206,24 +164,21 @@ function setupEstimate(container) {
         focusTarget.focus();
     });
 
-    function refresh() {
-        renderEstimate();
-        renderContracts();
-    }
-
-    window.addEventListener("pageshow", refresh);
-    window.addEventListener("storage", refresh);
-    refresh();
+    window.addEventListener("pageshow", renderEstimate);
+    window.addEventListener("storage", renderEstimate);
+    renderEstimate();
 }
 
-function setupOrder(form) {
+export function setupOrder(form, machines) {
     const status = document.querySelector("#order-status");
     const summary = document.querySelector("#order-estimate");
     const submit = form.querySelector('[type="submit"]');
+    const reset = form.querySelector('[type="reset"]');
+    let submitting = false;
 
     function updateSummary() {
-        const { lines, total } = calculateEstimate(loadEstimate());
-        submit.disabled = lines.length === 0;
+        const { lines, total } = calculateEstimate(loadEstimate(machines), machines);
+        submit.disabled = submitting || lines.length === 0;
         summary.textContent = lines.length
             ? `Итог сметы с НДС: ${formatRubles(total)}`
             : "Смета пуста. Для оформления заказа выберите технику в каталоге.";
@@ -233,46 +188,40 @@ function setupOrder(form) {
     const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
     form.elements.delivery_date.min = localDate.toISOString().slice(0, 10);
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (submitting) {
+            return;
+        }
 
-        const estimate = calculateEstimate(loadEstimate());
+        const estimate = calculateEstimate(loadEstimate(machines), machines);
         if (!estimate.lines.length) {
             updateSummary();
             return;
         }
 
         const requisites = Object.fromEntries(new FormData(form));
-        const contracts = loadList(contractsKey);
-        const number = (contracts.at(-1)?.number ?? 0) + 1;
-        const contract = { number, createdAt: new Date().toISOString(), requisites, ...estimate };
+        const order = { createdAt: new Date().toISOString(), requisites, ...estimate };
+
+        submitting = true;
+        submit.disabled = true;
+        reset.disabled = true;
+        showStatus(status, "Отправляем заявку…", "loading");
 
         try {
-            saveList(contractsKey, [...contracts, contract]);
-        } catch {
-            status.textContent = "Не удалось сохранить акт заказа в браузере.";
-            return;
+            const savedOrder = await createOrder(order);
+            form.reset();
+            showStatus(status, `Заявка № ${savedOrder.id} сохранена. Она доступна на странице сметы.`);
+        } catch (error) {
+            showRequestError(status, error);
+        } finally {
+            submitting = false;
+            reset.disabled = false;
+            updateSummary();
         }
-
-        form.reset();
-        status.textContent = `Акт № ${number} сохранён. Его можно посмотреть на странице сметы.`;
     });
 
     window.addEventListener("pageshow", updateSummary);
     window.addEventListener("storage", updateSummary);
     updateSummary();
-}
-
-const catalog = document.querySelector("#catalog-container");
-const estimateItems = document.querySelector("#estimate-items");
-const orderForm = document.querySelector("#order-form");
-
-if (catalog) {
-    setupCatalog(catalog);
-}
-if (estimateItems) {
-    setupEstimate(estimateItems);
-}
-if (orderForm) {
-    setupOrder(orderForm);
 }
